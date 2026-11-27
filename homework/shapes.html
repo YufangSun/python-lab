@@ -417,8 +417,8 @@ onmessage = async (e) => {
       html: `<p>Write two functions. Each one takes the length of a side and <b>returns one number</b>.</p>
         <div class="formulas"><div>square_perimeter(side) → 4 × side</div><div>square_area(side) → side × side</div></div>
         <div class="learn"><b>New: if / else.</b> A side can't be zero or negative. The <code>if</code> line checks for that first. If the size is bad, the function prints a warning and returns <code>0</code>. Otherwise (<code>else</code>) it does the math.</div>
-        <p><code>square_perimeter</code> is finished, so read it as an example. Then fill in the formula in <code>square_area</code>.</p>
-        <p>The drawing code is done for you too. Read it, because you'll write your own for the next shapes.</p>`,
+        <p><b>This problem is a finished example: nothing to fill in.</b> Read every line, press <b>Run</b>, then press <b>Check my answer</b> to see what a correct answer looks like. Try changing the numbers in Part 2.</p>
+        <p>The next shapes work the same way, but you write the formulas and the drawings yourself.</p>`,
       checks: [
         { func: "square_perimeter", tests: [
           { args: [3], expect: 12 },
@@ -443,7 +443,7 @@ def square_area(side):
         print("Oops! The side must be bigger than 0.")
         return 0
     else:
-        return 0   # TODO: write the formula
+        return side * side
 
 def draw_square(side):
     # The corners, going around and back to the start
