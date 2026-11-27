@@ -116,12 +116,13 @@
   .cheat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
   .cheat summary { cursor: pointer; padding: 12px 20px; font: 600 18px Fredoka, Arial, sans-serif; list-style-position: inside; }
   .cheat summary span { font: 400 14px "Nunito Sans", Arial, sans-serif; color: var(--muted); margin-left: 8px; }
-  .cheat-body { padding: 0 20px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 24px; }
+  .cheat-body { padding: 0 20px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 12px 24px; }
+  .cheat-body > div { min-width: 0; overflow-x: auto; }
   .cheat h3 { font: 600 16px Fredoka, Arial, sans-serif; margin: 4px 0 6px; }
   .cheat table { width: 100%; border-collapse: collapse; font-size: 15px; }
   .cheat th { text-align: left; font: 700 12px "Nunito Sans", Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
   .cheat td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .cheat td code { font: 14px "JetBrains Mono", "Courier New", monospace; background: var(--chip); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+  .cheat td code { font: 14px "JetBrains Mono", "Courier New", monospace; background: var(--chip); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
   .cheat .warn { grid-column: 1 / -1; margin: 0; border-left: 4px solid #C2453A; background: var(--formula); padding: 8px 12px; border-radius: 0 10px 10px 0; }
   .cheat .warn code, .cheat .note code { font: 14px "JetBrains Mono", "Courier New", monospace; background: var(--chip); padding: 1px 5px; border-radius: 5px; }
   .cheat .note { grid-column: 1 / -1; margin: 0; color: var(--muted); }
