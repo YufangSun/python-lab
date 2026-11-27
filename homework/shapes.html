@@ -227,7 +227,7 @@
             </div>
           </div>
           <div class="part p2">
-            <div class="part-head"><span class="part-tag">Part 2</span><b>Call your functions</b><span class="part-sub">use the recipes: print the results and draw</span></div>
+            <div class="part-head"><span class="part-tag">Part 2</span><b>Call your functions</b><span class="part-sub">Step 1 sizes → Step 2 call → Step 3 print → Step 4 draw</span></div>
             <div class="editor" id="ed2">
               <div class="gutter" aria-hidden="true"></div>
               <div class="codebox">
@@ -417,7 +417,7 @@ onmessage = async (e) => {
       html: `<p>Write two functions. Each one takes the length of a side and <b>returns one number</b>.</p>
         <div class="formulas"><div>square_perimeter(side) → 4 × side</div><div>square_area(side) → side × side</div></div>
         <div class="learn"><b>New: if / else.</b> A side can't be zero or negative. The <code>if</code> line checks for that first. If the size is bad, the function prints a warning and returns <code>0</code>. Otherwise (<code>else</code>) it does the math.</div>
-        <p><b>This problem is a finished example: nothing to fill in.</b> Read every line, press <b>Run</b>, then press <b>Check my answer</b> to see what a correct answer looks like. Try changing the numbers in Part 2.</p>
+        <p><b>This problem is a finished example: nothing to fill in.</b> Read every line, press <b>Run</b>, then press <b>Check my answer</b> to see what a correct answer looks like. Then try changing <code>side = 3</code> in Part 2, Step 1, and run it again.</p>
         <p>The next shapes work the same way, but you write the formulas and the drawings yourself.</p>`,
       checks: [
         { func: "square_perimeter", tests: [
@@ -455,11 +455,23 @@ def draw_square(side):
     plt.title("Square, side = " + str(side))
     plt.show()
 
-print("Perimeter:", square_perimeter(3))
-print("Area:", square_area(3))
-draw_square(3)
+#PART2
+# Step 1: the sizes (parameters) your functions need
+side = 3
 
-square_area(-2)   # try a bad size: you should see the Oops message
+# Step 2: call your functions and save each answer
+perimeter = square_perimeter(side)
+area = square_area(side)
+
+# Step 3: print the results
+print("Perimeter:", perimeter)
+print("Area:", area)
+
+# Step 4: draw the picture
+draw_square(side)
+
+# Try a bad size: you should see the Oops message
+square_area(-2)
 `
     },
     {
@@ -499,9 +511,21 @@ def draw_rectangle(length, width):
     plt.title("Rectangle " + str(length) + " by " + str(width))
     plt.show()
 
-print("Perimeter:", rectangle_perimeter(4, 2))
-print("Area:", rectangle_area(4, 2))
-draw_rectangle(4, 2)
+#PART2
+# Step 1: the sizes (parameters) your functions need
+length = 4
+width = 2
+
+# Step 2: call your functions and save each answer
+perimeter = rectangle_perimeter(length, width)
+area = rectangle_area(length, width)
+
+# Step 3: print the results
+print("Perimeter:", perimeter)
+print("Area:", area)
+
+# Step 4: draw the picture
+draw_rectangle(length, width)
 `
     },
     {
@@ -543,9 +567,20 @@ def draw_circle(radius):
     plt.title("Circle, radius = " + str(radius))
     plt.show()
 
-print("Circumference:", round(circle_circumference(2), 2))
-print("Area:", round(circle_area(2), 2))
-draw_circle(2)
+#PART2
+# Step 1: the sizes (parameters) your functions need
+radius = 2
+
+# Step 2: call your functions and save each answer
+circumference = circle_circumference(radius)
+area = circle_area(radius)
+
+# Step 3: print the results
+print("Circumference:", round(circumference, 2))
+print("Area:", round(area, 2))
+
+# Step 4: draw the picture
+draw_circle(radius)
 `
     },
     {
@@ -594,10 +629,23 @@ def draw_triangle(base, height):
     plt.title("Right triangle " + str(base) + " by " + str(height))
     plt.show()
 
-print("Long side:", triangle_long_side(3, 4))
-print("Perimeter:", triangle_perimeter(3, 4))
-print("Area:", triangle_area(3, 4))
-draw_triangle(3, 4)
+#PART2
+# Step 1: the sizes (parameters) your functions need
+base = 3
+height = 4
+
+# Step 2: call your functions and save each answer
+long_side = triangle_long_side(base, height)
+perimeter = triangle_perimeter(base, height)
+area = triangle_area(base, height)
+
+# Step 3: print the results
+print("Long side:", long_side)
+print("Perimeter:", perimeter)
+print("Area:", area)
+
+# Step 4: draw the picture
+draw_triangle(base, height)
 `
     },
     {
@@ -645,9 +693,20 @@ def draw_cube(side):
     plt.title("Cube, side = " + str(side))
     plt.show()
 
-print("Surface area:", cube_surface_area(2))
-print("Volume:", cube_volume(2))
-draw_cube(2)
+#PART2
+# Step 1: the sizes (parameters) your functions need
+side = 2
+
+# Step 2: call your functions and save each answer
+surface = cube_surface_area(side)
+volume = cube_volume(side)
+
+# Step 3: print the results
+print("Surface area:", surface)
+print("Volume:", volume)
+
+# Step 4: draw the picture
+draw_cube(side)
 `
     },
     {
@@ -691,9 +750,21 @@ def draw_cylinder(radius, height):
     plt.title("Cylinder, radius = " + str(radius) + ", height = " + str(height))
     plt.show()
 
-print("Surface area:", round(cylinder_surface_area(2, 5), 2))
-print("Volume:", round(cylinder_volume(2, 5), 2))
-draw_cylinder(2, 5)
+#PART2
+# Step 1: the sizes (parameters) your functions need
+radius = 2
+height = 5
+
+# Step 2: call your functions and save each answer
+surface = cylinder_surface_area(radius, height)
+volume = cylinder_volume(radius, height)
+
+# Step 3: print the results
+print("Surface area:", round(surface, 2))
+print("Volume:", round(volume, 2))
+
+# Step 4: draw the picture
+draw_cylinder(radius, height)
 `
     },
     {
@@ -736,9 +807,20 @@ def draw_sphere(radius):
     plt.title("Sphere, radius = " + str(radius))
     plt.show()
 
-print("Surface area:", round(sphere_surface_area(3), 2))
-print("Volume:", round(sphere_volume(3), 2))
-draw_sphere(3)
+#PART2
+# Step 1: the sizes (parameters) your functions need
+radius = 3
+
+# Step 2: call your functions and save each answer
+surface = sphere_surface_area(radius)
+volume = sphere_volume(radius)
+
+# Step 3: print the results
+print("Surface area:", round(surface, 2))
+print("Volume:", round(volume, 2))
+
+# Step 4: draw the picture
+draw_sphere(radius)
 `
     },
     {
@@ -771,8 +853,19 @@ def area_of(shape, size):
         print("I don't know that shape:", shape)
         return 0
 
+#PART2
+# Step 1: the shape and the size (parameters) area_of needs
+shape = "circle"
+size = 2
+
+# Step 2: call your function and save the answer
+area = area_of(shape, size)
+
+# Step 3: print the result
+print("The area of a", shape, "with size", size, "is", round(area, 2))
+
+# Try the other shapes too
 print("square of 3:", area_of("square", 3))
-print("circle of 2:", area_of("circle", 2))
 print("cube of 2:", area_of("cube", 2))
 print("star of 5:", area_of("star", 5))
 `
@@ -796,6 +889,17 @@ import matplotlib.pyplot as plt
 def my_shape_area(size):
     pass   # TODO
 
+#PART2
+# Step 1: the sizes (parameters) your functions need
+
+
+# Step 2: call your functions and save each answer
+
+
+# Step 3: print the results
+
+
+# Step 4: draw the picture
 `
     }
   ];
@@ -896,6 +1000,11 @@ def my_shape_area(size):
 
   // Split a starter program into Part 1 (imports + defs) and Part 2 (the calls).
   function splitStarter(code) {
+    const MARK = "\n#PART2\n";
+    if (code.indexOf(MARK) !== -1) {
+      const [a, b] = code.split(MARK);
+      return [a.replace(/\s+$/, "") + "\n", b.replace(/\s+$/, "") + "\n"];
+    }
     const lines = code.replace(/\s+$/, "").split("\n");
     let i = lines.findIndex((l) => l.trim() && !/^\s/.test(l) && !/^(def |import |from |#)/.test(l));
     if (i < 0) i = lines.length;
