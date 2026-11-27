@@ -48,6 +48,11 @@
   h1 { font: 600 30px/1.1 Fredoka, Arial, sans-serif; margin: 0; text-wrap: balance; }
   h1 .py { color: var(--accent); }
   .sub { margin: 4px 0 0; color: var(--muted); }
+  .navlink { display: inline-flex; align-items: center; gap: 8px; font: 700 15px "Nunito Sans", Arial, sans-serif; text-decoration: none; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 8px 16px; }
+  .navlink:hover { filter: brightness(1.1); }
+  .navlink:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .navlink.quiet { background: transparent; color: var(--accent); }
+  .navlink svg { width: 18px; height: 18px; flex: none; }
   .status { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
   .dot.ready { background: #3BAA6A; }
@@ -159,7 +164,10 @@
       <h1>Coding Class <span class="py">Python</span> Lab</h1>
       <p class="sub">Type Python on the left, press <b>Run</b>, and see what happens on the right.</p>
     </div>
-    <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="status-text">Loading Python…</span></div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <a class="navlink" href="homework/shapes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>Homework: Shapes</a>
+      <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="status-text">Loading Python…</span></div>
+    </div>
   </header>
 
   <div class="examples" id="examples"><span>Try an example</span></div>
