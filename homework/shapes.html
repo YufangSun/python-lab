@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shapes Homework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #EEF2F8; --panel: #FBFCFE; --ink: #1B2A41; --muted: #55637A; --line: #D3DCE9;
+    --accent: #2557B8; --accent-ink: #FBFCFE; --amber: #F2A93B; --code-bg: #FBFCFE; --code-ink: #1B2A41;
+    --gutter: #8A96A8; --out-bg: #1B2A41; --out-ink: #E6ECF5; --out-dim: #9FB0C8; --err: #FF9C8A; --ok: #8FD9A8;
+    --chip: #E3EAF6; --good: #2E7D4F; --formula: #FFF6E6;
+    --syn-kw: #8A3FB5; --syn-fn: #2557B8; --syn-call: #0F7C74; --syn-str: #2E7D32; --syn-num: #B45309; --syn-com: #7A8699;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111A28; --panel: #18243A; --ink: #E8EEF7; --muted: #A3B1C6; --line: #2A3A55;
+      --accent: #6E9BF0; --accent-ink: #0E1726; --code-bg: #152033; --code-ink: #E8EEF7;
+      --gutter: #5D6E88; --out-bg: #0B121D; --chip: #22314B; --good: #8FD9A8; --formula: #2A2618; color-scheme: dark;
+      --syn-kw: #D4A5F5; --syn-fn: #8AB4FF; --syn-call: #5FD3C4; --syn-str: #A5D6A7; --syn-num: #F2B866; --syn-com: #7F8FA6;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111A28; --panel: #18243A; --ink: #E8EEF7; --muted: #A3B1C6; --line: #2A3A55;
+    --accent: #6E9BF0; --accent-ink: #0E1726; --code-bg: #152033; --code-ink: #E8EEF7;
+    --gutter: #5D6E88; --out-bg: #0B121D; --chip: #22314B; --good: #8FD9A8; --formula: #2A2618; color-scheme: dark;
+    --syn-kw: #D4A5F5; --syn-fn: #8AB4FF; --syn-call: #5FD3C4; --syn-str: #A5D6A7; --syn-num: #F2B866; --syn-com: #7F8FA6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 "Nunito Sans", Arial, sans-serif; padding: 20px 16px 40px; }
+  .wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; }
+  h1 { font: 600 30px/1.1 Fredoka, Arial, sans-serif; margin: 0; }
+  h1 span { color: var(--accent); }
+  .sub { margin: 4px 0 0; color: var(--muted); }
+  .who { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .who label { font-weight: 700; }
+  .who input { font: 16px "Nunito Sans", Arial, sans-serif; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); width: 200px; }
+  .who input.need { border-color: #C2453A; outline: 2px solid #C2453A; }
+  .status { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); flex: none; }
+  .dot.ready { background: #3BAA6A; }
+  .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 980px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  nav { display: flex; flex-direction: column; gap: 6px; }
+  @media (max-width: 980px) { nav { flex-direction: row; flex-wrap: wrap; } }
+  nav button { text-align: left; display: flex; gap: 8px; align-items: center; font: 700 15px "Nunito Sans", Arial, sans-serif; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+  nav button:hover { border-color: var(--accent); }
+  nav button[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  nav .mark { width: 20px; text-align: center; flex: none; font-variant-numeric: tabular-nums; }
+  nav .done .mark { color: var(--good); }
+  nav button[aria-current="true"] .mark { color: inherit; }
+  main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .task { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  .task h2 { font: 600 22px Fredoka, Arial, sans-serif; margin: 0 0 6px; }
+  .task p, .task li { max-width: 75ch; }
+  .task p { margin: 6px 0; }
+  .task ol, .task ul { margin: 6px 0; padding-left: 22px; }
+  .task code { font: 14px "JetBrains Mono", "Courier New", monospace; background: var(--chip); padding: 1px 5px; border-radius: 5px; }
+  .formulas { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .formulas div { background: var(--formula); border: 1px solid var(--amber); border-radius: 10px; padding: 6px 12px; font: 15px "JetBrains Mono", "Courier New", monospace; }
+  .learn { margin-top: 10px; border-left: 4px solid var(--accent); padding: 4px 12px; background: var(--chip); border-radius: 0 10px 10px 0; }
+  .learn b { color: var(--accent); }
+  .panes { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 1180px) { .panes { grid-template-columns: minmax(0, 1fr); } }
+  .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; overflow: hidden; min-height: 480px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .bar .label { font: 600 16px Fredoka, Arial, sans-serif; margin-right: auto; }
+  button { font: 700 15px "Nunito Sans", Arial, sans-serif; border-radius: 10px; padding: 8px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  button.stop { border-color: #C2453A; color: #C2453A; }
+  button[hidden] { display: none !important; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  .kbd { font-size: 12px; color: var(--muted); }
+  .editor { position: relative; flex: 1; display: flex; background: var(--code-bg); min-height: 440px; }
+  .gutter { font: 15px/1.6 "JetBrains Mono", "Courier New", monospace; color: var(--gutter); padding: 14px 10px 14px 6px; text-align: right; user-select: none; overflow: hidden; border-right: 1px solid var(--line); font-variant-numeric: tabular-nums; min-width: 44px; }
+  .ln { height: 24px; }
+  .ln.bad { color: #C2453A; font-weight: 600; }
+  .codebox { position: relative; flex: 1; display: flex; min-width: 0; }
+  textarea#code, #hi { font: 15px/1.6 "JetBrains Mono", "Courier New", monospace; padding: 14px; tab-size: 4; white-space: pre; letter-spacing: 0; font-variant-ligatures: none; }
+  textarea#code { position: relative; flex: 1; border: 0; resize: none; background: transparent; color: transparent; caret-color: var(--code-ink); -webkit-text-fill-color: transparent; overflow: auto; outline: none; margin: 0; }
+  textarea#code::selection { background: rgba(37, 87, 184, .3); }
+  #hi { position: absolute; inset: 0; margin: 0; overflow: hidden; color: var(--code-ink); pointer-events: none; }
+  #hi .kw { color: var(--syn-kw); font-weight: 600; } #hi .fn { color: var(--syn-fn); font-weight: 600; }
+  #hi .call { color: var(--syn-call); font-weight: 600; } #hi .str { color: var(--syn-str); }
+  #hi .num { color: var(--syn-num); } #hi .com { color: var(--syn-com); font-style: italic; }
+  .out-pane { background: var(--out-bg); border-color: var(--out-bg); }
+  .out-pane .bar { border-bottom-color: #2A3A55; }
+  .out-pane .bar .label { color: var(--out-ink); }
+  .out-pane button { background: transparent; color: var(--out-ink); border-color: #3A4D6B; }
+  .outscroll { flex: 1; overflow: auto; max-height: 720px; }
+  #output { margin: 0; padding: 14px 16px; color: var(--out-ink); font: 15px/1.6 "JetBrains Mono", "Courier New", monospace; white-space: pre-wrap; word-break: break-word; }
+  #output .dim { color: var(--out-dim); } #output .err { color: var(--err); } #output .ok { color: var(--ok); }
+  #output .hint { color: var(--amber); font-family: "Nunito Sans", Arial, sans-serif; font-size: 15px; }
+  #output figure { margin: 10px 0; display: block; white-space: normal; }
+  #output figure img { display: block; max-width: 100%; background: #fff; border-radius: 8px; padding: 6px; }
+  #output figure a { font: 700 13px "Nunito Sans", Arial, sans-serif; color: var(--out-dim); }
+  #checks { border-top: 1px solid #2A3A55; padding: 12px 16px 14px; color: var(--out-ink); background: #142034; }
+  #checks[hidden] { display: none !important; }
+  #checks h3 { margin: 0 0 6px; font: 600 16px Fredoka, Arial, sans-serif; color: var(--amber); }
+  #checks ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+  #checks li { padding: 3px 0 3px 26px; position: relative; }
+  #checks li::before { position: absolute; left: 0; font-weight: 700; }
+  #checks li.pass::before { content: "✓"; color: var(--ok); }
+  #checks li.fail::before { content: "✗"; color: var(--err); }
+  #checks li .why { display: block; color: var(--out-dim); font-size: 14px; }
+  #checks .all { color: var(--ok); font-weight: 700; margin: 8px 0 0; }
+  .handin { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  .handin .label { font: 600 16px Fredoka, Arial, sans-serif; margin-right: 4px; }
+  #msg { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 15px; }
+  #msg.good { color: var(--good); font-weight: 700; } #msg.bad { color: #C2453A; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Homework: <span>Shapes</span></h1>
+      <p class="sub">Write a function for each shape: take the sizes in, code the formulas, return the results, and draw the picture.</p>
+    </div>
+    <div class="who">
+      <label for="name">Your name</label>
+      <input id="name" autocomplete="name" placeholder="First and last name">
+      <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="status-text">Loading Python…</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="nav" aria-label="Problems"></nav>
+    <main>
+      <section class="task" id="task" aria-live="polite"></section>
+
+      <div class="panes">
+        <section class="pane" aria-label="Code editor">
+          <div class="bar">
+            <span class="label">Your code</span>
+            <span class="kbd">Ctrl + Enter to run</span>
+            <button class="primary" id="run" disabled>▶ Run</button>
+            <button id="check" disabled>✓ Check my answer</button>
+            <button class="stop" id="stop" hidden>■ Stop</button>
+            <button id="reset" title="Throw away your code for this problem and start over">Start over</button>
+          </div>
+          <div class="editor">
+            <div class="gutter" id="gutter" aria-hidden="true"></div>
+            <div class="codebox">
+              <pre id="hi" aria-hidden="true"></pre>
+              <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="pane out-pane" aria-label="Output">
+          <div class="bar">
+            <span class="label">Output</span>
+            <button id="clear">Clear</button>
+          </div>
+          <div class="outscroll"><pre id="output" aria-live="polite"><span class="dim">Press Run to see your results and your picture here.</span></pre></div>
+          <div id="checks" hidden aria-live="polite"></div>
+        </section>
+      </div>
+
+      <section class="handin" aria-label="Hand in">
+        <span class="label">Hand it in</span>
+        <button class="primary" id="submit">Submit this problem</button>
+        <button id="dl">Download this problem</button>
+        <button id="dl-all">Download all problems</button>
+        <p id="msg">Your code saves in this browser automatically. Submit sends it to your teacher. Download keeps a copy on your computer.</p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- The Python worker. Runs real Python (Pyodide) off the page so Stop always works. -->
+<script type="text/plain" id="worker-src">
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/";
+importScripts(PYODIDE + "pyodide.js");
+const SETUP = `
+import builtins, sys, json, math, io, base64, os
+os.environ["MPLBACKEND"] = "AGG"
+_hw = {"plots": 0}
+
+def _hw_no_input(prompt=""):
+    raise RuntimeError("input() doesn't work on the homework page. Put your numbers right in the code instead, like circle(3).")
+builtins.input = _hw_no_input
+
+def _hw_show(*args, **kwargs):
+    import matplotlib.pyplot as plt
+    from js import hwImage
+    for num in plt.get_fignums():
+        fig = plt.figure(num)
+        buf = io.BytesIO()
+        fig.savefig(buf, format="png", dpi=100, bbox_inches="tight")
+        hwImage(base64.b64encode(buf.getvalue()).decode("ascii"))
+        if any(ax.lines or ax.collections or ax.patches for ax in fig.axes):
+            _hw["plots"] += 1
+    plt.close("all")
+
+def _hw_before(uses_mpl):
+    _hw["plots"] = 0
+    if uses_mpl:
+        import matplotlib
+        matplotlib.use("AGG")
+        import matplotlib.pyplot as plt
+        plt.show = _hw_show
+        plt.close("all")
+
+def _hw_after():
+    if "matplotlib.pyplot" in sys.modules:
+        _hw_show()
+    return _hw["plots"]
+
+def _hw_fmt(x):
+    try:
+        x = float(x)
+    except Exception:
+        return repr(x)
+    return str(round(x, 2))
+
+def _hw_check(ns, func, tests_json, labels_json):
+    tests = json.loads(tests_json)
+    labels = json.loads(labels_json)
+    out = []
+    f = ns.get(func)
+    if not callable(f):
+        return json.dumps([{"ok": False, "msg": "I can't find a function called " + func + "().", "why": "Check the spelling on your def line."}])
+    for t in tests:
+        args = t["args"]
+        exp = t["expect"]
+        call = func + "(" + ", ".join(repr(a) for a in args) + ")"
+        why = t.get("why", "")
+        try:
+            got = f(*args)
+        except Exception as e:
+            out.append({"ok": False, "msg": call + " crashed: " + type(e).__name__ + ": " + str(e), "why": why})
+            continue
+        if len(exp) == 1 and not isinstance(got, (tuple, list)):
+            got = (got,)
+        if not isinstance(got, (tuple, list)) or len(got) != len(exp):
+            out.append({"ok": False, "msg": call + " should return " + str(len(exp)) + " values (" + ", ".join(labels) + "), but it returned " + repr(got), "why": "Check your return line."})
+            continue
+        for lab, g, e in zip(labels, got, exp):
+            try:
+                ok = math.isclose(float(g), e, rel_tol=1e-3, abs_tol=1e-9)
+            except Exception:
+                ok = False
+            msg = call + " → " + lab + " = " + _hw_fmt(g)
+            if not ok:
+                msg += ", but it should be " + _hw_fmt(e)
+            out.append({"ok": ok, "msg": msg, "why": "" if ok else why})
+    return json.dumps(out)
+`;
+
+function trimTrace(msg) {
+  const lines = String(msg).split("\n");
+  const out = ["Traceback (most recent call last):"];
+  let keep = false, seen = false;
+  for (const l of lines.slice(1)) {
+    if (/^  File /.test(l)) {
+      keep = l.indexOf('"<exec>"') !== -1;
+      if (keep) { seen = true; out.push(l.replace('File "<exec>"', "Your code")); }
+      continue;
+    }
+    if (/^    /.test(l)) { if (keep) out.push(l); continue; }
+    if (seen && l.trim()) out.push(l);
+  }
+  return seen ? out.join("\n") : lines.filter((l) => l.trim()).slice(-3).join("\n");
+}
+
+let py = null;
+const ready = (async () => {
+  py = await loadPyodide({ indexURL: PYODIDE });
+  py.setStdout({ batched: (s) => postMessage({ type: "out", text: s + "\n" }) });
+  py.setStderr({ batched: (s) => postMessage({ type: "err", text: s + "\n" }) });
+  self.hwImage = (b64) => postMessage({ type: "img", data: b64 });
+  await py.runPythonAsync(SETUP);
+  postMessage({ type: "ready" });
+})().catch((e) => postMessage({ type: "fatal", text: String(e) }));
+
+onmessage = async (e) => {
+  await ready;
+  if (!py) return;
+  const { code, check, mpl } = e.data;
+  let error = null, checks = null, plots = 0;
+  try {
+    await py.loadPackagesFromImports(code, { messageCallback: (m) => postMessage({ type: "status", text: m }) });
+    if (mpl) await py.loadPackage("matplotlib", { messageCallback: (m) => postMessage({ type: "status", text: m }) });
+    postMessage({ type: "status", text: "Running…" });
+    py.globals.get("_hw_before")(!!mpl);
+    const ns = py.globals.get("dict")();
+    ns.set("__name__", "__main__");
+    try {
+      await py.runPythonAsync(code, { globals: ns });
+    } catch (err) {
+      error = trimTrace(err && err.message ? err.message : err);
+    }
+    try { plots = py.globals.get("_hw_after")(); } catch (err) { if (!error) error = trimTrace(err.message); }
+    if (check && !error) {
+      try { checks = JSON.parse(py.globals.get("_hw_check")(ns, check.func, JSON.stringify(check.tests), JSON.stringify(check.labels))); }
+      catch (err) { error = trimTrace(err.message); }
+    }
+    ns.destroy();
+  } catch (err) {
+    error = String(err && err.message ? err.message : err);
+  }
+  postMessage({ type: "done", error, checks, plots });
+};
+</script>
+
+<script>
+(function () {
+  // ---------------------------------------------------------------
+  // Teacher setting: paste your Google Apps Script web app URL here.
+  // Leave it empty and Submit will say it isn't turned on yet.
+  const SHEET_URL = "";
+  const HOMEWORK = "Shapes";
+  // ---------------------------------------------------------------
+
+  const PI = Math.PI;
+  const PROBLEMS = [
+    {
+      id: "square", title: "Square", func: "square", labels: ["perimeter", "area"], needsPlot: true,
+      html: `<p>Write <code>square(side)</code>. It takes the length of one side and <b>returns two numbers: the perimeter, then the area</b>.</p>
+        <div class="formulas"><div>perimeter = 4 × side</div><div>area = side × side</div></div>
+        <div class="learn"><b>New: if / else.</b> A side can't be zero or negative. The <code>if</code> line checks for that first. If the size is bad, the function prints a warning and returns <code>0, 0</code>. Otherwise (<code>else</code>) it does the math. Read how it works, then fill in the two formulas.</div>
+        <p>The drawing code is already done for you. Read it, because you'll write your own for the next shapes.</p>`,
+      tests: [
+        { args: [3], expect: [12, 9] },
+        { args: [2.5], expect: [10, 6.25] },
+        { args: [-2], expect: [0, 0], why: "A negative side should give 0, 0. Is your if check still there?" },
+        { args: [0], expect: [0, 0], why: "A side of 0 should give 0, 0. Use <= 0, not < 0." }
+      ],
+      code: `import matplotlib.pyplot as plt
+
+def square(side):
+    if side <= 0:
+        print("Oops! The side must be bigger than 0.")
+        return 0, 0
+    else:
+        perimeter = 0   # TODO: write the formula
+        area = 0        # TODO: write the formula
+        return perimeter, area
+
+def draw_square(side):
+    # The corners, going around and back to the start
+    x = [0, side, side, 0, 0]
+    y = [0, 0, side, side, 0]
+    plt.plot(x, y, linewidth=3)
+    plt.fill(x, y, alpha=0.3)
+    plt.gca().set_aspect("equal")   # so a square looks square
+    plt.title("Square, side = " + str(side))
+    plt.show()
+
+p, a = square(3)
+print("Perimeter:", p)
+print("Area:", a)
+draw_square(3)
+
+square(-2)   # try a bad size: you should see the Oops message
+`
+    },
+    {
+      id: "rectangle", title: "Rectangle", func: "rectangle", labels: ["perimeter", "area"], needsPlot: true,
+      html: `<p>Write <code>rectangle(length, width)</code>. It <b>returns the perimeter, then the area</b>.</p>
+        <div class="formulas"><div>perimeter = 2 × (length + width)</div><div>area = length × width</div></div>
+        <div class="learn"><b>Your turn: if / else.</b> Write the check yourself this time. If <i>either</i> size is 0 or less, print a warning and return <code>0, 0</code>. Hint: <code>if length &lt;= 0 or width &lt;= 0:</code></div>
+        <p>Then finish <code>draw_rectangle</code>. List the x and y of each corner, going around and back to the start, just like the square.</p>`,
+      tests: [
+        { args: [4, 2], expect: [12, 8] },
+        { args: [5, 1.5], expect: [13, 7.5] },
+        { args: [-1, 3], expect: [0, 0], why: "A negative length should give 0, 0." },
+        { args: [4, 0], expect: [0, 0], why: "A width of 0 should give 0, 0. Check both sizes with or." }
+      ],
+      code: `import matplotlib.pyplot as plt
+
+def rectangle(length, width):
+    # TODO: if length or width is 0 or less, print a warning and return 0, 0
+    # else: work out the perimeter and area
+    perimeter = 0
+    area = 0
+    return perimeter, area
+
+def draw_rectangle(length, width):
+    x = [0]   # TODO: the x of each corner, back to the start
+    y = [0]   # TODO: the y of each corner
+    plt.plot(x, y, linewidth=3)
+    plt.fill(x, y, alpha=0.3)
+    plt.gca().set_aspect("equal")
+    plt.title("Rectangle " + str(length) + " by " + str(width))
+    plt.show()
+
+p, a = rectangle(4, 2)
+print("Perimeter:", p)
+print("Area:", a)
+draw_rectangle(4, 2)
+`
+    },
+    {
+      id: "circle", title: "Circle", func: "circle", labels: ["circumference", "area"], needsPlot: true,
+      html: `<p>Write <code>circle(radius)</code>. It <b>returns the circumference, then the area</b>. Use <code>math.pi</code> for π.</p>
+        <div class="formulas"><div>circumference = 2 × π × radius</div><div>area = π × radius²</div></div>
+        <p>In Python, radius² is written <code>radius ** 2</code>.</p>
+        <div class="learn"><b>if / else:</b> a radius of 0 or less should print a warning and return <code>0, 0</code>.</div>
+        <p>To draw it: a point on the circle at angle <i>t</i> is at x = radius × cos(<i>t</i>), y = radius × sin(<i>t</i>). <code>angles</code> already holds 100 angles all the way around. Use <code>np.cos(angles)</code> and <code>np.sin(angles)</code>.</p>`,
+      tests: [
+        { args: [1], expect: [2 * PI, PI] },
+        { args: [2.5], expect: [5 * PI, 6.25 * PI] },
+        { args: [-3], expect: [0, 0], why: "A negative radius should give 0, 0." }
+      ],
+      code: `import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+def circle(radius):
+    # TODO: the if / else check for a bad radius
+    circumference = 0   # TODO
+    area = 0            # TODO
+    return circumference, area
+
+def draw_circle(radius):
+    angles = np.linspace(0, 2 * math.pi, 100)   # 100 angles, all the way around
+    x = 0   # TODO
+    y = 0   # TODO
+    plt.plot(x, y, linewidth=3)
+    plt.fill(x, y, alpha=0.3)
+    plt.gca().set_aspect("equal")
+    plt.title("Circle, radius = " + str(radius))
+    plt.show()
+
+c, a = circle(2)
+print("Circumference:", round(c, 2))
+print("Area:", round(a, 2))
+draw_circle(2)
+`
+    },
+    {
+      id: "triangle", title: "Right triangle", func: "triangle", labels: ["perimeter", "area"], needsPlot: true,
+      html: `<p>Write <code>triangle(base, height)</code> for a <b>right triangle</b> (one square corner). It <b>returns the perimeter, then the area</b>.</p>
+        <div class="formulas"><div>long side = √(base² + height²)</div><div>perimeter = base + height + long side</div><div>area = ½ × base × height</div></div>
+        <p>The long side (hypotenuse) comes from the Pythagorean theorem. Square root in Python is <code>math.sqrt(...)</code>.</p>
+        <div class="learn"><b>if / else:</b> if the base or height is 0 or less, print a warning and return <code>0, 0</code>.</div>
+        <p>Draw it with three corners: (0, 0), (base, 0) and (0, height). Remember to go back to the start.</p>`,
+      tests: [
+        { args: [3, 4], expect: [12, 6] },
+        { args: [5, 12], expect: [30, 30] },
+        { args: [1, 1], expect: [2 + Math.SQRT2, 0.5] },
+        { args: [3, -4], expect: [0, 0], why: "A negative height should give 0, 0." }
+      ],
+      code: `import math
+import matplotlib.pyplot as plt
+
+def triangle(base, height):
+    # TODO: the if / else check
+    # TODO: work out the long side, the perimeter and the area
+    perimeter = 0
+    area = 0
+    return perimeter, area
+
+def draw_triangle(base, height):
+    # TODO: make the x and y lists, then plot and fill them like the square
+    plt.gca().set_aspect("equal")
+    plt.title("Right triangle " + str(base) + " by " + str(height))
+    plt.show()
+
+p, a = triangle(3, 4)
+print("Perimeter:", p)
+print("Area:", a)
+draw_triangle(3, 4)
+`
+    },
+    {
+      id: "cube", title: "Cube", func: "cube", labels: ["surface area", "volume"], needsPlot: true,
+      html: `<p>Now 3D! Write <code>cube(side)</code>. It <b>returns the surface area, then the volume</b>.</p>
+        <div class="formulas"><div>surface area = 6 × side²</div><div>volume = side³</div></div>
+        <p>A cube has 6 square faces. That's where the 6 comes from. side³ is <code>side ** 3</code>.</p>
+        <div class="learn"><b>if / else:</b> a side of 0 or less returns <code>0, 0</code>.</div>
+        <p>To draw it: each edge is a line from one corner to another. Three edges are done. A cube has <b>12 edges</b>, so add the other 9.</p>`,
+      tests: [
+        { args: [2], expect: [24, 8] },
+        { args: [1.5], expect: [13.5, 3.375] },
+        { args: [0], expect: [0, 0], why: "A side of 0 should give 0, 0." }
+      ],
+      code: `import matplotlib.pyplot as plt
+
+def cube(side):
+    # TODO: the if / else check
+    surface = 0   # TODO
+    volume = 0    # TODO
+    return surface, volume
+
+def draw_cube(side):
+    ax = plt.figure().add_subplot(projection="3d")
+    s = side
+    # Each edge goes from one corner (x, y, z) to another
+    edges = [
+        ((0, 0, 0), (s, 0, 0)),
+        ((0, 0, 0), (0, s, 0)),
+        ((0, 0, 0), (0, 0, s)),
+        # TODO: add the other 9 edges
+    ]
+    for start, end in edges:
+        ax.plot([start[0], end[0]], [start[1], end[1]], [start[2], end[2]], color="tab:blue", linewidth=3)
+    ax.set_box_aspect((1, 1, 1))
+    plt.title("Cube, side = " + str(side))
+    plt.show()
+
+sa, v = cube(2)
+print("Surface area:", sa)
+print("Volume:", v)
+draw_cube(2)
+`
+    },
+    {
+      id: "cylinder", title: "Cylinder", func: "cylinder", labels: ["surface area", "volume"], needsPlot: true,
+      html: `<p>Write <code>cylinder(radius, height)</code>. It <b>returns the surface area, then the volume</b>.</p>
+        <div class="formulas"><div>surface area = 2 × π × radius² + 2 × π × radius × height</div><div>volume = π × radius² × height</div></div>
+        <p>The surface is the two circle ends (top and bottom) plus the side. Unroll the side and it's a rectangle: the circumference times the height.</p>
+        <div class="learn"><b>if / else:</b> if the radius or height is 0 or less, return <code>0, 0</code>.</div>
+        <p>To draw it: every point on the side is on a circle, just like Problem 3. Fill in <code>X</code> and <code>Y</code> using <code>np.cos(A)</code> and <code>np.sin(A)</code>.</p>`,
+      tests: [
+        { args: [2, 5], expect: [28 * PI, 20 * PI] },
+        { args: [1, 3], expect: [8 * PI, 3 * PI] },
+        { args: [-1, 3], expect: [0, 0], why: "A negative radius should give 0, 0." }
+      ],
+      code: `import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+def cylinder(radius, height):
+    # TODO: the if / else check
+    surface = 0   # TODO
+    volume = 0    # TODO
+    return surface, volume
+
+def draw_cylinder(radius, height):
+    ax = plt.figure().add_subplot(projection="3d")
+    angles = np.linspace(0, 2 * math.pi, 60)
+    heights = np.linspace(0, height, 2)
+    A, Z = np.meshgrid(angles, heights)   # an angle and a height for every point
+    X = np.zeros_like(A)   # TODO: the x of each point (like the circle!)
+    Y = np.zeros_like(A)   # TODO: the y of each point
+    ax.plot_surface(X, Y, Z, alpha=0.6)
+    ax.set_box_aspect((1, 1, height / (2 * radius)))
+    plt.title("Cylinder, radius = " + str(radius) + ", height = " + str(height))
+    plt.show()
+
+sa, v = cylinder(2, 5)
+print("Surface area:", round(sa, 2))
+print("Volume:", round(v, 2))
+draw_cylinder(2, 5)
+`
+    },
+    {
+      id: "sphere", title: "Sphere", func: "sphere", labels: ["surface area", "volume"], needsPlot: true,
+      html: `<p>Write <code>sphere(radius)</code>, a ball. It <b>returns the surface area, then the volume</b>.</p>
+        <div class="formulas"><div>surface area = 4 × π × radius²</div><div>volume = 4/3 × π × radius³</div></div>
+        <div class="learn"><b>if / else:</b> a radius of 0 or less returns <code>0, 0</code>.</div>
+        <p><b>Challenge drawing:</b> a point on a sphere needs two angles, <code>U</code> (around) and <code>V</code> (top to bottom):</p>
+        <div class="formulas"><div>X = r × cos(U) × sin(V)</div><div>Y = r × sin(U) × sin(V)</div><div>Z = r × cos(V)</div></div>`,
+      tests: [
+        { args: [3], expect: [36 * PI, 36 * PI] },
+        { args: [1], expect: [4 * PI, 4 / 3 * PI] },
+        { args: [-2], expect: [0, 0], why: "A negative radius should give 0, 0." }
+      ],
+      code: `import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+def sphere(radius):
+    # TODO: the if / else check
+    surface = 0   # TODO
+    volume = 0    # TODO
+    return surface, volume
+
+def draw_sphere(radius):
+    ax = plt.figure().add_subplot(projection="3d")
+    U, V = np.meshgrid(np.linspace(0, 2 * math.pi, 40), np.linspace(0, math.pi, 20))
+    X = np.zeros_like(U)   # TODO
+    Y = np.zeros_like(U)   # TODO
+    Z = np.zeros_like(U)   # TODO
+    ax.plot_surface(X, Y, Z, alpha=0.6)
+    ax.set_box_aspect((1, 1, 1))
+    plt.title("Sphere, radius = " + str(radius))
+    plt.show()
+
+sa, v = sphere(3)
+print("Surface area:", round(sa, 2))
+print("Volume:", round(v, 2))
+draw_sphere(3)
+`
+    },
+    {
+      id: "picker", title: "Shape picker", func: "area_of", labels: ["area"], needsPlot: false,
+      html: `<p>Write <code>area_of(shape, size)</code>. It takes the <b>name of a shape</b> as text, plus one size, and <b>returns the area</b> for that shape.</p>
+        <div class="learn"><b>New: if / elif / else.</b> <code>elif</code> means "else, if". Python checks each test from the top and runs only the <b>first</b> one that's true. If none of them are true, the <code>else</code> part runs.</div>
+        <ul>
+          <li><code>"square"</code>: size is the side, so area = size × size (done for you)</li>
+          <li><code>"circle"</code>: size is the radius, so area = π × size²</li>
+          <li><code>"cube"</code>: size is the side, so return the surface area, 6 × size²</li>
+          <li>anything else: print <code>I don't know that shape</code> and return 0</li>
+        </ul>
+        <p>Note: use <code>==</code> to compare (two equals signs). One <code>=</code> stores a value.</p>`,
+      tests: [
+        { args: ["square", 3], expect: [9] },
+        { args: ["circle", 2], expect: [4 * PI] },
+        { args: ["cube", 2], expect: [24] },
+        { args: ["star", 5], expect: [0], why: "A shape you don't know should go to else and return 0." }
+      ],
+      code: `import math
+
+def area_of(shape, size):
+    if shape == "square":
+        return size * size
+    elif shape == "circle":
+        return 0   # TODO
+    # TODO: add an elif for "cube"
+    else:
+        print("I don't know that shape:", shape)
+        return 0
+
+print("square of 3:", area_of("square", 3))
+print("circle of 2:", area_of("circle", 2))
+print("cube of 2:", area_of("cube", 2))
+print("star of 5:", area_of("star", 5))
+`
+    },
+    {
+      id: "own", title: "Your own shape", func: null, labels: [], needsPlot: true,
+      html: `<p><b>Bonus:</b> pick a shape we haven't done: a cone, a triangular prism, a pyramid, a hexagon…</p>
+        <ol>
+          <li>Look up its formulas.</li>
+          <li>Write a function that takes the sizes, returns the results, and uses <code>if / else</code> to catch bad sizes.</li>
+          <li>Print the results and draw a picture.</li>
+        </ol>
+        <p>There's no automatic check here. Your teacher will read it. Run it, then Submit.</p>`,
+      tests: [],
+      code: `import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+# My shape is: ...
+
+def my_shape(size):
+    pass   # TODO
+
+`
+    }
+  ];
+
+  // ---------- small helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const KEY = (id) => "hw-shapes-code-" + id;
+  const DONE = (id) => "hw-shapes-done-" + id;
+
+  const codeEl = $("code"), hiEl = $("hi"), gutter = $("gutter"), output = $("output"), checksBox = $("checks");
+  const runBtn = $("run"), checkBtn = $("check"), stopBtn = $("stop"), resetBtn = $("reset");
+  const nameEl = $("name"), msg = $("msg"), dot = $("dot"), statusText = $("status-text");
+
+  let cur = 0;
+  const results = {};   // problem id -> { output, plots, checks, error, codeRun }
+  let running = false, pyReady = false, pending = null, runOut = "", runIdx = 0;
+
+  // ---------- editor ----------
+  const KEYWORDS = new Set("and as assert break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield True False None".split(" "));
+  const BUILTINS = new Set("print input int float str bool bin hex oct ord chr len range list dict set tuple abs round min max sum sorted reversed enumerate zip type isinstance map filter any all pow divmod format open help".split(" "));
+  const TOKEN = /(#[^\n]*)|([rRbBfFuU]{0,2}(?:"""[\s\S]*?(?:"""|$)|'''[\s\S]*?(?:'''|$)|"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?))|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)/g;
+  const PAREN = /\s*\(/y;
+  const escHtml = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function highlight() {
+    const src = codeEl.value;
+    let html = "", last = 0, m;
+    TOKEN.lastIndex = 0;
+    while ((m = TOKEN.exec(src))) {
+      if (m[0] === "") { TOKEN.lastIndex++; continue; }
+      html += escHtml(src.slice(last, m.index));
+      let cls = "";
+      if (m[1]) cls = "com";
+      else if (m[2]) cls = "str";
+      else if (m[3]) cls = "num";
+      else if (m[4]) {
+        PAREN.lastIndex = m.index + m[0].length;
+        const isCall = PAREN.test(src);
+        const prev = src.slice(Math.max(0, m.index - 4), m.index);
+        if (KEYWORDS.has(m[4])) cls = "kw";
+        else if (/def\s+$/.test(prev) || (isCall && !BUILTINS.has(m[4]))) cls = "call";
+        else if (BUILTINS.has(m[4]) && isCall) cls = "fn";
+      }
+      html += cls ? '<span class="' + cls + '">' + escHtml(m[0]) + "</span>" : escHtml(m[0]);
+      last = m.index + m[0].length;
+    }
+    hiEl.innerHTML = html + escHtml(src.slice(last)) + "\n";
+    syncScroll();
+  }
+  function syncScroll() { hiEl.scrollTop = codeEl.scrollTop; hiEl.scrollLeft = codeEl.scrollLeft; gutter.scrollTop = codeEl.scrollTop; }
+  let badLine = 0;
+  function updateGutter() {
+    const n = codeEl.value.split("\n").length;
+    let h = "";
+    for (let i = 1; i <= n; i++) h += '<div class="ln' + (i === badLine ? " bad" : "") + '">' + i + "</div>";
+    gutter.innerHTML = h;
+    gutter.scrollTop = codeEl.scrollTop;
+  }
+  function refresh() { updateGutter(); highlight(); }
+  function saveCode() { store.set(KEY(PROBLEMS[cur].id), codeEl.value); }
+  function codeFor(p) { const s = store.get(KEY(p.id)); return s !== null && s.trim() ? s : p.code; }
+
+  codeEl.addEventListener("input", () => { badLine = 0; refresh(); saveCode(); });
+  codeEl.addEventListener("scroll", syncScroll);
+  codeEl.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(false); return; }
+    const start = codeEl.selectionStart, end = codeEl.selectionEnd, v = codeEl.value;
+    if (e.key === "Tab") {
+      e.preventDefault();
+      if (e.shiftKey) {
+        const ls = v.lastIndexOf("\n", start - 1) + 1;
+        const k = v.slice(ls, ls + 4).match(/^ {0,4}/)[0].length;
+        if (k) codeEl.setRangeText("", ls, ls + k, "preserve");
+      } else {
+        codeEl.setRangeText("    ", start, end, "end");
+      }
+      codeEl.dispatchEvent(new Event("input"));
+    } else if (e.key === "Enter" && !e.shiftKey) {
+      const ls = v.lastIndexOf("\n", start - 1) + 1;
+      const line = v.slice(ls, start);
+      let indent = line.match(/^\s*/)[0];
+      if (/:\s*(#.*)?$/.test(line)) indent += "    ";
+      e.preventDefault();
+      codeEl.setRangeText("\n" + indent, start, end, "end");
+      codeEl.dispatchEvent(new Event("input"));
+    }
+  });
+
+  // ---------- problems ----------
+  function isDone(p) { return store.get(DONE(p.id)) === "1"; }
+  function renderNav() {
+    const nav = $("nav");
+    nav.innerHTML = "";
+    PROBLEMS.forEach((p, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      if (isDone(p)) b.classList.add("done");
+      b.setAttribute("aria-current", i === cur ? "true" : "false");
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = isDone(p) ? "✓" : String(i + 1);
+      const t = document.createElement("span");
+      t.textContent = p.title;
+      b.append(mark, t);
+      b.addEventListener("click", () => select(i));
+      nav.appendChild(b);
+    });
+  }
+  function select(i) {
+    if (running) return;
+    cur = i;
+    const p = PROBLEMS[i];
+    $("task").innerHTML = "<h2>Problem " + (i + 1) + ": " + escHtml(p.title) + "</h2>" + p.html;
+    checkBtn.hidden = !p.func;
+    badLine = 0;
+    codeEl.value = codeFor(p);
+    codeEl.scrollTop = 0;
+    refresh();
+    showResult(results[p.id]);
+    renderNav();
+    store.set("hw-shapes-current", p.id);
+  }
+
+  // ---------- output ----------
+  function write(text, cls) {
+    const span = document.createElement("span");
+    if (cls) span.className = cls;
+    span.textContent = text;
+    output.appendChild(span);
+  }
+  function addImage(b64, name) {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = "data:image/png;base64," + b64;
+    img.alt = "Your picture";
+    const a = document.createElement("a");
+    a.href = img.src;
+    a.download = name + ".png";
+    a.textContent = "Save picture";
+    fig.append(img, a);
+    output.appendChild(fig);
+  }
+  const HINTS = {
+    NameError: "Python doesn't know that name. Check the spelling, and put text inside quotes like \"square\".",
+    SyntaxError: "Something is typed in a way Python can't read. Look for a missing ( ) or : at the end of def / if / else lines.",
+    IndentationError: "The spaces at the start of a line are off. Lines inside def / if / else need 4 more spaces.",
+    TypeError: "Something got the wrong kind of value, or the wrong number of values. Check what you pass in and what you return.",
+    ValueError: "That value doesn't fit. In a drawing, x and y must be lists of the same length.",
+    ZeroDivisionError: "You divided by zero. Your if check should catch bad sizes first!",
+    AttributeError: "That name doesn't have what you asked for. Check the spelling after the dot, like math.pi or np.cos.",
+    RuntimeError: ""
+  };
+  function showError(text) {
+    write("\n" + text + "\n", "err");
+    const lastLine = text.trim().split("\n").pop();
+    const kind = Object.keys(HINTS).find((k) => lastLine.indexOf(k) === 0);
+    if (kind && HINTS[kind]) write("Hint: " + HINTS[kind] + "\n", "hint");
+    const m = text.match(/Your code, line (\d+)/g);
+    if (m) { badLine = Number(m[m.length - 1].match(/\d+/)[0]); updateGutter(); }
+  }
+  function renderChecks(p, r) {
+    if (!r || !r.checks) { checksBox.hidden = true; return; }
+    checksBox.hidden = false;
+    checksBox.innerHTML = "";
+    const h = document.createElement("h3");
+    h.textContent = "Checking your answer";
+    const ul = document.createElement("ul");
+    r.checks.forEach((c) => {
+      const li = document.createElement("li");
+      li.className = c.ok ? "pass" : "fail";
+      li.textContent = c.msg;
+      if (c.why) { const w = document.createElement("span"); w.className = "why"; w.textContent = c.why; li.appendChild(w); }
+      ul.appendChild(li);
+    });
+    if (p.needsPlot) {
+      const li = document.createElement("li");
+      li.className = r.plots > 0 ? "pass" : "fail";
+      li.textContent = r.plots > 0 ? "You drew a picture" : "No picture yet. Did your drawing function call plt.show()?";
+      ul.appendChild(li);
+    }
+    checksBox.append(h, ul);
+    if (passed(p, r)) {
+      const ok = document.createElement("p");
+      ok.className = "all";
+      ok.textContent = "All checks passed! Look at your picture, then Submit.";
+      checksBox.appendChild(ok);
+    }
+  }
+  function passed(p, r) {
+    if (!r || r.error) return false;
+    if (p.needsPlot && !(r.plots > 0)) return false;
+    if (!p.func) return true;
+    return !!r.checks && r.checks.every((c) => c.ok);
+  }
+  function showResult(r) {
+    output.textContent = "";
+    checksBox.hidden = true;
+    if (!r) { write("Press Run to see your results and your picture here.", "dim"); return; }
+    (r.parts || []).forEach((part) => { if (part.img) addImage(part.img, part.name); else write(part.text, part.cls); });
+    renderChecks(PROBLEMS[cur], r);
+  }
+
+  // ---------- Python worker ----------
+  let worker = null;
+  function startWorker() {
+    pyReady = false;
+    setStatus("Loading Python…", false);
+    const blob = new Blob([$("worker-src").textContent], { type: "text/javascript" });
+    worker = new Worker(URL.createObjectURL(blob));
+    worker.onmessage = onWorker;
+    worker.onerror = () => setStatus("Python could not load. Check your internet and reload.", false);
+  }
+  function setStatus(text, ok) {
+    statusText.textContent = text;
+    dot.classList.toggle("ready", !!ok);
+    runBtn.disabled = checkBtn.disabled = !ok || running;
+  }
+  let parts = [];
+  function onWorker(e) {
+    const m = e.data;
+    if (m.type === "ready") { pyReady = true; setStatus("Ready", true); }
+    else if (m.type === "fatal") { setStatus("Python could not load. Check your internet and reload.", false); }
+    else if (m.type === "status") { if (running) statusText.textContent = m.text.length > 60 ? "Loading libraries…" : m.text; }
+    else if (m.type === "out" || m.type === "err") {
+      parts.push({ text: m.text, cls: m.type === "err" ? "err" : "" });
+      runOut += m.text;
+      if (runIdx === cur) write(m.text, m.type === "err" ? "err" : "");
+    } else if (m.type === "img") {
+      const name = PROBLEMS[runIdx].id;
+      parts.push({ img: m.data, name });
+      if (runIdx === cur) addImage(m.data, name);
+    } else if (m.type === "done") {
+      finish(m);
+    }
+  }
+  function setRunning(on) {
+    running = on;
+    stopBtn.hidden = !on;
+    codeEl.readOnly = on;
+    runBtn.disabled = checkBtn.disabled = on || !pyReady;
+    resetBtn.disabled = on;
+    $("nav").querySelectorAll("button").forEach((b) => { b.disabled = on; });
+  }
+
+  function run(withCheck) {
+    if (running || !pyReady) return Promise.resolve(null);
+    const p = PROBLEMS[cur];
+    runIdx = cur;
+    parts = [];
+    runOut = "";
+    badLine = 0;
+    updateGutter();
+    output.textContent = "";
+    checksBox.hidden = true;
+    setRunning(true);
+    statusText.textContent = "Running…";
+    const code = codeEl.value;
+    const check = withCheck && p.func ? { func: p.func, tests: p.tests.map((t) => ({ args: t.args, expect: t.expect, why: t.why || "" })), labels: p.labels } : null;
+    worker.postMessage({ code, check, mpl: /matplotlib|pylab/.test(code) });
+    return new Promise((resolve) => { pending = { resolve, code, withCheck }; });
+  }
+  function finish(m) {
+    const p = PROBLEMS[runIdx];
+    if (m.error) {
+      parts.push({ text: "\n" + m.error + "\n", cls: "err" });
+      runOut += "\n" + m.error + "\n";
+      if (runIdx === cur) showError(m.error);
+    } else {
+      parts.push({ text: "\n✓ Done\n", cls: "ok" });
+      if (runIdx === cur) write("\n✓ Done\n", "ok");
+    }
+    const r = { parts, output: runOut, plots: m.plots || 0, checks: m.checks, error: m.error, code: pending ? pending.code : "", checked: !!(pending && pending.withCheck) };
+    results[p.id] = r;
+    if (r.checked && passed(p, r)) store.set(DONE(p.id), "1");
+    if (runIdx === cur) renderChecks(p, r.checked ? r : null);
+    setRunning(false);
+    setStatus("Ready", true);
+    renderNav();
+    if (pending) { const res = pending.resolve; pending = null; res(r); }
+  }
+  stopBtn.addEventListener("click", () => {
+    if (!running) return;
+    worker.terminate();
+    write("\n■ Stopped. Starting Python again…\n", "dim");
+    setRunning(false);
+    if (pending) { const res = pending.resolve; pending = null; res(null); }
+    startWorker();
+  });
+
+  runBtn.addEventListener("click", () => run(false));
+  checkBtn.addEventListener("click", () => run(true));
+  $("clear").addEventListener("click", () => { if (!running) { output.textContent = ""; checksBox.hidden = true; } });
+  resetBtn.addEventListener("click", () => {
+    if (running) return;
+    if (resetBtn.dataset.confirm !== "1") {
+      resetBtn.dataset.confirm = "1";
+      resetBtn.textContent = "Sure? Click again";
+      setTimeout(() => { resetBtn.dataset.confirm = ""; resetBtn.textContent = "Start over"; }, 3000);
+      return;
+    }
+    resetBtn.dataset.confirm = "";
+    resetBtn.textContent = "Start over";
+    const p = PROBLEMS[cur];
+    store.del(KEY(p.id));
+    store.del(DONE(p.id));
+    delete results[p.id];
+    select(cur);
+  });
+
+  // ---------- hand in ----------
+  nameEl.value = store.get("hw-name") || "";
+  nameEl.addEventListener("input", () => { store.set("hw-name", nameEl.value.trim()); nameEl.classList.remove("need"); });
+  function say(text, kind) { msg.textContent = text; msg.className = kind || ""; }
+  function needName() {
+    if (nameEl.value.trim()) return false;
+    nameEl.classList.add("need");
+    nameEl.focus();
+    say("Type your name at the top first.", "bad");
+    return true;
+  }
+  function checkSummary(p, r) {
+    if (!r) return "not run";
+    if (r.error) return "error";
+    const parts = [];
+    if (p.func && r.checks) parts.push(r.checks.filter((c) => c.ok).length + " of " + r.checks.length + " checks");
+    if (!p.func) parts.push("no auto-check");
+    return parts.join(", ");
+  }
+  $("submit").addEventListener("click", async () => {
+    if (needName()) return;
+    const p = PROBLEMS[cur];
+    if (!SHEET_URL) { say("Submitting isn't turned on yet. Ask your teacher. You can still Download your work.", "bad"); return; }
+    if (!pyReady || running) { say("Wait until Python says Ready, then try again.", "bad"); return; }
+    say("Checking your code before sending…");
+    const r = await run(!!p.func);
+    if (!r) { say("Stopped. Nothing was sent.", "bad"); return; }
+    const payload = {
+      name: nameEl.value.trim(), homework: HOMEWORK, problem: (PROBLEMS.indexOf(p) + 1) + ". " + p.title,
+      checks: checkSummary(p, r), picture: r.plots > 0, code: r.code, output: r.output
+    };
+    say("Sending…");
+    try {
+      const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(payload) });
+      const j = await res.json().catch(() => ({ ok: res.ok }));
+      if (j && j.ok) say("Sent to your teacher at " + new Date().toLocaleTimeString() + ". You can submit again if you change something.", "good");
+      else say("The teacher's sheet said no: " + ((j && j.error) || "unknown problem") + ". Download your work and tell your teacher.", "bad");
+    } catch (err) {
+      say(navigator.onLine === false ? "You're offline. Nothing was sent. Download your work instead." : "Sent, but I couldn't get a reply to confirm it. If your teacher doesn't see it, Download your work and send that.", navigator.onLine === false ? "bad" : "");
+    }
+  });
+
+  function fileText(p, i) {
+    const r = results[p.id];
+    const code = codeFor(p);
+    const lines = [
+      "# ===== Problem " + (i + 1) + ": " + p.title + " =====",
+      "# Homework: " + HOMEWORK,
+      "# Name: " + (nameEl.value.trim() || "(no name)"),
+      "# Saved: " + new Date().toLocaleString(),
+      "# Result: " + (r && r.code === code ? checkSummary(p, r) + (p.needsPlot ? (r.plots > 0 ? ", picture drawn" : ", no picture") : "") : "not run since last change"),
+      "",
+      code.replace(/\s+$/, ""),
+      ""
+    ];
+    if (r && r.code === code && r.output.trim()) {
+      lines.push("# ----- Output -----");
+      r.output.replace(/\s+$/, "").split("\n").forEach((l) => lines.push("# " + l));
+      lines.push("");
+    }
+    return lines.join("\n");
+  }
+  function slug(s) { return (s || "student").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "student"; }
+  function download(name, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: "text/x-python" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+  $("dl").addEventListener("click", () => {
+    if (needName()) return;
+    const p = PROBLEMS[cur];
+    download(slug(nameEl.value) + "-" + p.id + ".py", fileText(p, cur));
+    say("Downloaded. Your picture has its own Save picture link under it.", "good");
+  });
+  $("dl-all").addEventListener("click", () => {
+    if (needName()) return;
+    download(slug(nameEl.value) + "-shapes-homework.py", PROBLEMS.map(fileText).join("\n\n"));
+    say("Downloaded all problems in one file.", "good");
+  });
+
+  // ---------- start ----------
+  const last = store.get("hw-shapes-current");
+  const startAt = Math.max(0, PROBLEMS.findIndex((p) => p.id === last));
+  select(startAt);
+  startWorker();
+})();
+</script>
+</body>
+</html>
