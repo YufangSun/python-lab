@@ -467,7 +467,7 @@ square_area(-2)   # try a bad size: you should see the Oops message
       html: `<p>Write two functions. Each takes the length and the width and <b>returns one number</b>.</p>
         <div class="formulas"><div>rectangle_perimeter(length, width) → 2 × (length + width)</div><div>rectangle_area(length, width) → length × width</div></div>
         <div class="learn"><b>Your turn: if / else.</b> Write the check yourself in both functions. If <i>either</i> size is 0 or less, print a warning and return <code>0</code>. Hint: <code>if length &lt;= 0 or width &lt;= 0:</code></div>
-        <p>Then finish <code>draw_rectangle</code>. List the x and y of each corner, going around and back to the start, just like the square.</p>`,
+        <p>The drawing code is done for you. Notice the corners go around and back to the start, just like the square.</p>`,
       checks: [
         { func: "rectangle_perimeter", tests: [
           { args: [4, 2], expect: 12 },
@@ -490,8 +490,9 @@ def rectangle_area(length, width):
     return 0
 
 def draw_rectangle(length, width):
-    x = [0]   # TODO: the x of each corner, back to the start
-    y = [0]   # TODO: the y of each corner
+    # The corners, going around and back to the start
+    x = [0, length, length, 0, 0]
+    y = [0, 0, width, width, 0]
     plt.plot(x, y, linewidth=3)
     plt.fill(x, y, alpha=0.3)
     plt.gca().set_aspect("equal")
@@ -509,7 +510,7 @@ draw_rectangle(4, 2)
         <div class="formulas"><div>circle_circumference(radius) → 2 × π × radius</div><div>circle_area(radius) → π × radius²</div></div>
         <p>In Python, radius² is written <code>radius ** 2</code>.</p>
         <div class="learn"><b>if / else:</b> a radius of 0 or less should print a warning and return <code>0</code>.</div>
-        <p>To draw it: a point on the circle at angle <i>t</i> is at x = radius × cos(<i>t</i>), y = radius × sin(<i>t</i>). <code>angles</code> already holds 100 angles all the way around. Use <code>np.cos(angles)</code> and <code>np.sin(angles)</code>.</p>`,
+        <p>The drawing code is done for you. How it works: a point on the circle at angle <i>t</i> is at x = radius × cos(<i>t</i>), y = radius × sin(<i>t</i>). <code>angles</code> holds 100 angles all the way around, so we get 100 points.</p>`,
       checks: [
         { func: "circle_circumference", tests: [
           { args: [1], expect: 2 * PI },
@@ -534,8 +535,8 @@ def circle_area(radius):
 
 def draw_circle(radius):
     angles = np.linspace(0, 2 * math.pi, 100)   # 100 angles, all the way around
-    x = 0   # TODO
-    y = 0   # TODO
+    x = radius * np.cos(angles)
+    y = radius * np.sin(angles)
     plt.plot(x, y, linewidth=3)
     plt.fill(x, y, alpha=0.3)
     plt.gca().set_aspect("equal")
@@ -554,7 +555,7 @@ draw_circle(2)
         <p>The long side (hypotenuse) comes from the Pythagorean theorem. Square root in Python is <code>math.sqrt(...)</code>.</p>
         <p><b>New trick:</b> a function can call another function. Inside <code>triangle_perimeter</code>, use <code>triangle_long_side(base, height)</code> so you don't write that formula twice.</p>
         <div class="learn"><b>if / else:</b> if the base or height is 0 or less, print a warning and return <code>0</code>.</div>
-        <p>Draw it with three corners: (0, 0), (base, 0) and (0, height). Remember to go back to the start.</p>`,
+        <p>The drawing code is done for you. It uses three corners: (0, 0), (base, 0) and (0, height).</p>`,
       checks: [
         { func: "triangle_long_side", tests: [
           { args: [3, 4], expect: 5 },
@@ -584,7 +585,11 @@ def triangle_area(base, height):
     return 0   # TODO
 
 def draw_triangle(base, height):
-    # TODO: make the x and y lists, then plot and fill them like the square
+    # Three corners: (0, 0), (base, 0), (0, height), then back to the start
+    x = [0, base, 0, 0]
+    y = [0, 0, height, 0]
+    plt.plot(x, y, linewidth=3)
+    plt.fill(x, y, alpha=0.3)
     plt.gca().set_aspect("equal")
     plt.title("Right triangle " + str(base) + " by " + str(height))
     plt.show()
@@ -601,7 +606,7 @@ draw_triangle(3, 4)
         <div class="formulas"><div>cube_surface_area(side) → 6 × side²</div><div>cube_volume(side) → side³</div></div>
         <p>A cube has 6 square faces. That's where the 6 comes from. side³ is <code>side ** 3</code>.</p>
         <div class="learn"><b>if / else:</b> a side of 0 or less returns <code>0</code>.</div>
-        <p>To draw it: each edge is a line from one corner to another. Three edges are done. A cube has <b>12 edges</b>, so add the other 9.</p>`,
+        <p>The drawing code is done for you. Each edge is a line from one corner to another. Count them: a cube has <b>12 edges</b>, 4 on the bottom, 4 on the top and 4 going up.</p>`,
       checks: [
         { func: "cube_surface_area", tests: [
           { args: [2], expect: 24 },
@@ -627,10 +632,12 @@ def draw_cube(side):
     s = side
     # Each edge goes from one corner (x, y, z) to another
     edges = [
-        ((0, 0, 0), (s, 0, 0)),
-        ((0, 0, 0), (0, s, 0)),
-        ((0, 0, 0), (0, 0, s)),
-        # TODO: add the other 9 edges
+        # 4 edges on the bottom
+        ((0, 0, 0), (s, 0, 0)), ((s, 0, 0), (s, s, 0)), ((s, s, 0), (0, s, 0)), ((0, s, 0), (0, 0, 0)),
+        # 4 edges on the top
+        ((0, 0, s), (s, 0, s)), ((s, 0, s), (s, s, s)), ((s, s, s), (0, s, s)), ((0, s, s), (0, 0, s)),
+        # 4 edges going up
+        ((0, 0, 0), (0, 0, s)), ((s, 0, 0), (s, 0, s)), ((s, s, 0), (s, s, s)), ((0, s, 0), (0, s, s)),
     ]
     for start, end in edges:
         ax.plot([start[0], end[0]], [start[1], end[1]], [start[2], end[2]], color="tab:blue", linewidth=3)
@@ -649,7 +656,7 @@ draw_cube(2)
         <div class="formulas"><div>cylinder_surface_area(radius, height) → 2 × π × radius² + 2 × π × radius × height</div><div>cylinder_volume(radius, height) → π × radius² × height</div></div>
         <p>The surface is the two circle ends (top and bottom) plus the side. Unroll the side and it's a rectangle: the circumference times the height.</p>
         <div class="learn"><b>if / else:</b> if the radius or height is 0 or less, return <code>0</code>.</div>
-        <p>To draw it: every point on the side is on a circle, just like Problem 3. Fill in <code>X</code> and <code>Y</code> using <code>np.cos(A)</code> and <code>np.sin(A)</code>.</p>`,
+        <p>The drawing code is done for you. Every point on the side is on a circle, just like Problem 3, stacked up to the height.</p>`,
       checks: [
         { func: "cylinder_surface_area", tests: [
           { args: [2, 5], expect: 28 * PI },
@@ -677,8 +684,8 @@ def draw_cylinder(radius, height):
     angles = np.linspace(0, 2 * math.pi, 60)
     heights = np.linspace(0, height, 2)
     A, Z = np.meshgrid(angles, heights)   # an angle and a height for every point
-    X = np.zeros_like(A)   # TODO: the x of each point (like the circle!)
-    Y = np.zeros_like(A)   # TODO: the y of each point
+    X = radius * np.cos(A)   # around a circle, just like Problem 3
+    Y = radius * np.sin(A)
     ax.plot_surface(X, Y, Z, alpha=0.6)
     ax.set_box_aspect((1, 1, height / (2 * radius)))
     plt.title("Cylinder, radius = " + str(radius) + ", height = " + str(height))
@@ -694,7 +701,7 @@ draw_cylinder(2, 5)
       html: `<p>A sphere is a ball. Write two functions. Each takes the radius and <b>returns one number</b>.</p>
         <div class="formulas"><div>sphere_surface_area(radius) → 4 × π × radius²</div><div>sphere_volume(radius) → 4/3 × π × radius³</div></div>
         <div class="learn"><b>if / else:</b> a radius of 0 or less returns <code>0</code>.</div>
-        <p><b>Challenge drawing:</b> a point on a sphere needs two angles, <code>U</code> (around) and <code>V</code> (top to bottom):</p>
+        <p>The drawing code is done for you. How it works: a point on a sphere needs two angles, <code>U</code> (around) and <code>V</code> (top to bottom):</p>
         <div class="formulas"><div>X = r × cos(U) × sin(V)</div><div>Y = r × sin(U) × sin(V)</div><div>Z = r × cos(V)</div></div>`,
       checks: [
         { func: "sphere_surface_area", tests: [
@@ -721,9 +728,9 @@ def sphere_volume(radius):
 def draw_sphere(radius):
     ax = plt.figure().add_subplot(projection="3d")
     U, V = np.meshgrid(np.linspace(0, 2 * math.pi, 40), np.linspace(0, math.pi, 20))
-    X = np.zeros_like(U)   # TODO
-    Y = np.zeros_like(U)   # TODO
-    Z = np.zeros_like(U)   # TODO
+    X = radius * np.cos(U) * np.sin(V)
+    Y = radius * np.sin(U) * np.sin(V)
+    Z = radius * np.cos(V)
     ax.plot_surface(X, Y, Z, alpha=0.6)
     ax.set_box_aspect((1, 1, 1))
     plt.title("Sphere, radius = " + str(radius))
