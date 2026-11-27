@@ -113,6 +113,18 @@
   .handin .label { font: 600 16px Fredoka, Arial, sans-serif; margin-right: 4px; }
   #msg { flex-basis: 100%; margin: 0; color: var(--muted); font-size: 15px; }
   #msg.good { color: var(--good); font-weight: 700; } #msg.bad { color: #C2453A; font-weight: 700; }
+  .cheat { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+  .cheat summary { cursor: pointer; padding: 12px 20px; font: 600 18px Fredoka, Arial, sans-serif; list-style-position: inside; }
+  .cheat summary span { font: 400 14px "Nunito Sans", Arial, sans-serif; color: var(--muted); margin-left: 8px; }
+  .cheat-body { padding: 0 20px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px 24px; }
+  .cheat h3 { font: 600 16px Fredoka, Arial, sans-serif; margin: 4px 0 6px; }
+  .cheat table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .cheat th { text-align: left; font: 700 12px "Nunito Sans", Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+  .cheat td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .cheat td code { font: 14px "JetBrains Mono", "Courier New", monospace; background: var(--chip); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+  .cheat .warn { grid-column: 1 / -1; margin: 0; border-left: 4px solid #C2453A; background: var(--formula); padding: 8px 12px; border-radius: 0 10px 10px 0; }
+  .cheat .warn code, .cheat .note code { font: 14px "JetBrains Mono", "Courier New", monospace; background: var(--chip); padding: 1px 5px; border-radius: 5px; }
+  .cheat .note { grid-column: 1 / -1; margin: 0; color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
@@ -134,6 +146,47 @@
     <nav id="nav" aria-label="Problems"></nav>
     <main>
       <section class="task" id="task" aria-live="polite"></section>
+
+      <details class="cheat" id="cheat" open>
+        <summary>Python math cheat sheet<span>click to show or hide</span></summary>
+        <div class="cheat-body">
+          <p class="warn"><b>Watch out:</b> <code>^</code> is <b>not</b> "power" in Python. <code>3 ^ 2</code> gives 1, not 9, and Python won't warn you. For power, use <code>**</code>, so <code>3 ** 2</code> gives 9.</p>
+          <div>
+            <h3>Built into Python (no import)</h3>
+            <table>
+              <tr><th>What</th><th>Python</th><th>Example</th></tr>
+              <tr><td>add, subtract</td><td><code>+</code> <code>-</code></td><td><code>3 + 2</code> → 5</td></tr>
+              <tr><td>multiply</td><td><code>*</code></td><td><code>3 * 2</code> → 6</td></tr>
+              <tr><td>divide</td><td><code>/</code></td><td><code>7 / 2</code> → 3.5</td></tr>
+              <tr><td>whole-number divide</td><td><code>//</code></td><td><code>7 // 2</code> → 3</td></tr>
+              <tr><td>remainder</td><td><code>%</code></td><td><code>7 % 2</code> → 1</td></tr>
+              <tr><td><b>power</b></td><td><code>**</code></td><td><code>3 ** 2</code> → 9</td></tr>
+              <tr><td>absolute value</td><td><code>abs(x)</code></td><td><code>abs(-4)</code> → 4</td></tr>
+              <tr><td>round</td><td><code>round(x, digits)</code></td><td><code>round(3.14159, 2)</code> → 3.14</td></tr>
+            </table>
+          </div>
+          <div>
+            <h3>From math (put <code>import math</code> at the top)</h3>
+            <table>
+              <tr><th>What</th><th>Python</th><th>Example</th></tr>
+              <tr><td>π (pi)</td><td><code>math.pi</code></td><td>3.14159…</td></tr>
+              <tr><td>e</td><td><code>math.e</code></td><td>2.71828…</td></tr>
+              <tr><td>square root</td><td><code>math.sqrt(x)</code></td><td><code>math.sqrt(25)</code> → 5.0</td></tr>
+              <tr><td>natural log (ln)</td><td><code>math.log(x)</code></td><td><code>math.log(math.e)</code> → 1.0</td></tr>
+              <tr><td>log base 10</td><td><code>math.log10(x)</code></td><td><code>math.log10(1000)</code> → 3.0</td></tr>
+              <tr><td>log base 2</td><td><code>math.log2(x)</code></td><td><code>math.log2(8)</code> → 3.0</td></tr>
+              <tr><td>log, any base</td><td><code>math.log(x, base)</code></td><td><code>math.log(81, 3)</code> → 4.0</td></tr>
+              <tr><td>sin, cos, tan</td><td><code>math.sin(x)</code> <code>math.cos(x)</code> <code>math.tan(x)</code></td><td><code>math.cos(0)</code> → 1.0</td></tr>
+              <tr><td>degrees → radians</td><td><code>math.radians(d)</code></td><td><code>math.radians(180)</code> → 3.14159…</td></tr>
+              <tr><td>radians → degrees</td><td><code>math.degrees(r)</code></td><td><code>math.degrees(math.pi)</code> → 180.0</td></tr>
+              <tr><td>round down (floor)</td><td><code>math.floor(x)</code></td><td><code>math.floor(3.7)</code> → 3</td></tr>
+              <tr><td>round up (ceiling)</td><td><code>math.ceil(x)</code></td><td><code>math.ceil(3.2)</code> → 4</td></tr>
+              <tr><td>factorial</td><td><code>math.factorial(n)</code></td><td><code>math.factorial(5)</code> → 120</td></tr>
+            </table>
+          </div>
+          <p class="note"><b>Angles:</b> sin, cos and tan use radians, not degrees. For 90°, write <code>math.sin(math.radians(90))</code>. <b>Drawing:</b> the pictures use <code>np.sin</code> and <code>np.cos</code> from numpy instead, because they work on a whole list of angles at once.</p>
+        </div>
+      </details>
 
       <div class="panes">
         <section class="pane" aria-label="Code editor">
@@ -980,6 +1033,11 @@ def my_shape_area(size):
       parts.push({ text: "\n✓ Done\n", cls: "ok" });
       if (runIdx === cur) write("\n✓ Done\n", "ok");
     }
+    if (pending && usesCaret(pending.code)) {
+      const t = "Hint: your code uses ^. In Python, ^ is NOT power: 3 ^ 2 gives 1. Use ** for power, like radius ** 2.\n";
+      parts.push({ text: t, cls: "hint" });
+      if (runIdx === cur) write(t, "hint");
+    }
     const r = { parts, output: runOut, plots: m.plots || 0, checks: m.checks, error: m.error, code: pending ? pending.code : "", checked: !!(pending && pending.withCheck) };
     results[p.id] = r;
     if (r.checked && passed(p, r)) store.set(DONE(p.id), "1");
@@ -1099,6 +1157,16 @@ def my_shape_area(size):
     download(slug(nameEl.value) + "-shapes-homework.py", PROBLEMS.map(fileText).join("\n\n"));
     say("Downloaded all problems in one file.", "good");
   });
+
+  // Is there a ^ outside comments and text? (Students often mean "power".)
+  function usesCaret(code) {
+    return /\^/.test(code.replace(/#[^\n]*/g, "").replace(/("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')/g, ""));
+  }
+
+  // Remember whether the cheat sheet is open or closed.
+  const cheat = $("cheat");
+  if (store.get("hw-cheat") === "closed") cheat.open = false;
+  cheat.addEventListener("toggle", () => store.set("hw-cheat", cheat.open ? "open" : "closed"));
 
   // ---------- start ----------
   const last = store.get("hw-shapes-current");
