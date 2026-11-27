@@ -3,12 +3,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
   :root {
-    --bg: #EEF2F8;
+    --bg: #EEF3F2;
     --panel: #FBFCFE;
     --ink: #1B2A41;
     --muted: #55637A;
-    --line: #D3DCE9;
-    --accent: #2557B8;
+    --line: #D3DEDC;
+    --accent: #4D7584;
     --accent-ink: #FBFCFE;
     --amber: #F2A93B;
     --code-bg: #FBFCFE;
@@ -19,23 +19,23 @@
     --out-dim: #9FB0C8;
     --err: #FF9C8A;
     --ok: #8FD9A8;
-    --chip: #E3EAF6;
-    --syn-kw: #8A3FB5; --syn-fn: #2557B8; --syn-call: #0F7C74; --syn-str: #2E7D32; --syn-num: #B45309; --syn-com: #7A8699;
+    --chip: #E2EBE9;
+    --syn-kw: #8A3FB5; --syn-fn: #3F6878; --syn-call: #0F7C74; --syn-str: #2E7D32; --syn-num: #B45309; --syn-com: #7A8699;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #111A28; --panel: #18243A; --ink: #E8EEF7; --muted: #A3B1C6; --line: #2A3A55;
-      --accent: #6E9BF0; --accent-ink: #0E1726; --code-bg: #152033; --code-ink: #E8EEF7;
+      --accent: #8FB3BE; --accent-ink: #0E1A1F; --code-bg: #152033; --code-ink: #E8EEF7;
       --gutter: #5D6E88; --out-bg: #0B121D; --chip: #22314B; color-scheme: dark;
-      --syn-kw: #D4A5F5; --syn-fn: #8AB4FF; --syn-call: #5FD3C4; --syn-str: #A5D6A7; --syn-num: #F2B866; --syn-com: #7F8FA6;
+      --syn-kw: #D4A5F5; --syn-fn: #9DC3CE; --syn-call: #5FD3C4; --syn-str: #A5D6A7; --syn-num: #F2B866; --syn-com: #7F8FA6;
     }
   }
   :root[data-theme="dark"] {
     --bg: #111A28; --panel: #18243A; --ink: #E8EEF7; --muted: #A3B1C6; --line: #2A3A55;
-    --accent: #6E9BF0; --accent-ink: #0E1726; --code-bg: #152033; --code-ink: #E8EEF7;
+    --accent: #8FB3BE; --accent-ink: #0E1A1F; --code-bg: #152033; --code-ink: #E8EEF7;
     --gutter: #5D6E88; --out-bg: #0B121D; --chip: #22314B; color-scheme: dark;
-      --syn-kw: #D4A5F5; --syn-fn: #8AB4FF; --syn-call: #5FD3C4; --syn-str: #A5D6A7; --syn-num: #F2B866; --syn-com: #7F8FA6;
+      --syn-kw: #D4A5F5; --syn-fn: #9DC3CE; --syn-call: #5FD3C4; --syn-str: #A5D6A7; --syn-num: #F2B866; --syn-com: #7F8FA6;
   }
   * { box-sizing: border-box; }
   body {
@@ -121,7 +121,7 @@
     color: transparent; caret-color: var(--code-ink); -webkit-text-fill-color: transparent;
     overflow: auto; outline: none; margin: 0;
   }
-  textarea#code::selection { background: rgba(37, 87, 184, .3); }
+  textarea#code::selection { background: rgba(77, 117, 132, .3); }
   #hi { position: absolute; inset: 0; margin: 0; overflow: hidden; color: var(--code-ink); pointer-events: none; }
   #hi .kw { color: var(--syn-kw); font-weight: 600; }
   #hi .fn { color: var(--syn-fn); font-weight: 600; }
