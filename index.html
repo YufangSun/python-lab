@@ -1,4 +1,4 @@
-<!doctype html><html><head><title>Coding Class Python Lab</title><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><title>Lab 1: Python Playground</title><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -48,6 +48,13 @@
   h1 { font: 600 30px/1.1 Fredoka, Arial, sans-serif; margin: 0; text-wrap: balance; }
   h1 .py { color: var(--accent); }
   .sub { margin: 4px 0 0; color: var(--muted); }
+  .labs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+  .labs .site { font: 700 12px "Nunito Sans", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .labs .tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--chip); border-radius: 999px; padding: 4px; }
+  .labs a { text-decoration: none; color: var(--ink); font: 700 14px "Nunito Sans", Arial, sans-serif; padding: 6px 14px; border-radius: 999px; }
+  .labs a:hover:not([aria-current]) { background: var(--panel); }
+  .labs a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+  .labs a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
   .navlink { display: inline-flex; align-items: center; gap: 8px; font: 700 15px "Nunito Sans", Arial, sans-serif; text-decoration: none; color: var(--accent-ink); background: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 8px 16px; }
   .navlink:hover { filter: brightness(1.1); }
   .navlink:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
@@ -159,15 +166,16 @@
 </style>
 
 <div class="wrap">
+  <nav class="labs" aria-label="Labs">
+    <span class="site">Coding Class</span>
+    <span class="tabs"><a href="./" aria-current="page">Lab 1 · Python Playground</a><a href="./homework/shapes.html">Lab 2 · Shapes</a></span>
+  </nav>
   <header>
     <div>
-      <h1>Coding Class <span class="py">Python</span> Lab</h1>
+      <h1>Lab 1: <span class="py">Python</span> Playground</h1>
       <p class="sub">Type Python on the left, press <b>Run</b>, and see what happens on the right.</p>
     </div>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
-      <a class="navlink" href="homework/shapes.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2"/><path d="M8 7h7"/><path d="M8 11h5"/></svg>Homework: Shapes</a>
-      <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="status-text">Loading Python…</span></div>
-    </div>
+    <div class="status" aria-live="polite"><span class="dot" id="dot"></span><span id="status-text">Loading Python…</span></div>
   </header>
 
   <div class="examples" id="examples"><span>Try an example</span></div>

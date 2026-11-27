@@ -1,16 +1,20 @@
-# Coding Class Python Lab
+# Coding Class Python Labs
 
-A browser-based Python playground for students: write Python, press **Run**, and see the output. Supports `input()`, turtle drawing, line-by-line stepping, and stop points that show every variable.
+Browser-based Python labs for students. No install needed: open a link and start coding.
 
-**Use it here:** https://yufangsun.github.io/python-lab/
+## Lab 1: Python Playground
 
-No install needed. Python runs in your browser via [Skulpt](https://skulpt.org/). Your code is saved in your own browser only.
+**https://yufangsun.github.io/python-lab/**
 
-## Homework
+Write Python, press **Run**, and see the output. Toy examples to try (Hello, your name, decimal ↔ binary, counting in binary, Mayan numbers, guess my number, turtle drawing). Supports `input()`, turtle, line-by-line stepping, and stop points that show every variable. Runs on [Skulpt](https://skulpt.org/).
 
-**Shapes:** https://yufangsun.github.io/python-lab/homework/shapes.html
+## Lab 2: Shapes
 
-Students write a function for each shape (square, rectangle, circle, right triangle, cube, cylinder, sphere), return the perimeter/area or surface area/volume, practice `if / else` and `if / elif / else`, and draw each shape with matplotlib. "Check my answer" tests their functions. Runs full Python ([Pyodide](https://pyodide.org/)) in the browser.
+**https://yufangsun.github.io/python-lab/homework/shapes.html**
+
+Students write one function per formula (perimeter, area, circumference, surface area, volume) for a square, rectangle, circle, right triangle, cube, cylinder and sphere, practicing `if / else` and `if / elif / else`. The code is in two parts: **Part 1** defines the functions, **Part 2** sets the parameters and calls the functions. Drawings are provided. "Check my answer" tests each function. Runs full Python ([Pyodide](https://pyodide.org/)) with numpy and matplotlib.
 
 - **Submit** sends the student's code and results to the teacher's Google Sheet. Setup steps are in [`homework/google-sheet-script.gs`](homework/google-sheet-script.gs).
 - **Download** saves a `.py` file with the student's code and output.
+
+Code is saved automatically in each student's own browser.
