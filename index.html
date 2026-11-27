@@ -168,7 +168,7 @@
 <div class="wrap">
   <nav class="labs" aria-label="Labs">
     <span class="site">Coding Class</span>
-    <span class="tabs"><a href="./" aria-current="page">Lab 1 · Python Playground</a><a href="./homework/shapes.html">Lab 2 · Shapes</a></span>
+    <span class="tabs"><a href="./intro.html">Intro to Python</a><a href="./" aria-current="page">Lab 1 · Python Playground</a><a href="./homework/shapes.html">Lab 2 · Shapes</a></span>
   </nav>
   <header>
     <div>
@@ -385,7 +385,16 @@ for i in range(36):
 
   let saved = null;
   try { saved = localStorage.getItem(DRAFT_KEY); } catch (e) {}
-  setCode(saved && saved.trim() ? saved : EXAMPLES["Decimal to binary"]);
+  // A "Try it" link from the Intro page carries code in the address (#code=...).
+  // Show it without saving, so the student's own saved draft isn't replaced.
+  let fromLink = null;
+  try { if (location.hash.indexOf("#code=") === 0) fromLink = decodeURIComponent(location.hash.slice(6)); } catch (e) {}
+  if (fromLink) {
+    codeEl.value = fromLink; updateGutter(); highlight();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  } else {
+    setCode(saved && saved.trim() ? saved : EXAMPLES["Decimal to binary"]);
+  }
 
   // Output helpers
   function write(text, cls) {

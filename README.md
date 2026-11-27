@@ -2,6 +2,12 @@
 
 Browser-based Python labs for students. No install needed: open a link and start coding.
 
+## Intro to Python
+
+**https://yufangsun.github.io/python-lab/intro.html**
+
+A beginner's introduction: what Python is, print, comments, math, variables, strings, input, if/elif/else, loops, lists, functions, libraries, indentation and reading errors. Each example has a **Try it** button that opens it in Lab 1.
+
 ## Lab 1: Python Playground
 
 **https://yufangsun.github.io/python-lab/**
