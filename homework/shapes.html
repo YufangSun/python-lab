@@ -219,7 +219,8 @@ def _hw_fmt(x):
         x = float(x)
     except Exception:
         return repr(x)
-    return str(round(x, 2))
+    x = round(x, 2)
+    return str(int(x)) if x == int(x) else str(x)
 
 def _hw_check(ns, func, tests_json, labels_json):
     tests = json.loads(tests_json)
@@ -233,11 +234,15 @@ def _hw_check(ns, func, tests_json, labels_json):
         exp = t["expect"]
         call = func + "(" + ", ".join(repr(a) for a in args) + ")"
         why = t.get("why", "")
+        real_stdout = sys.stdout
+        sys.stdout = io.StringIO()   # the checker's test calls shouldn't print into the output
         try:
             got = f(*args)
         except Exception as e:
             out.append({"ok": False, "msg": call + " crashed: " + type(e).__name__ + ": " + str(e), "why": why})
             continue
+        finally:
+            sys.stdout = real_stdout
         if len(exp) == 1 and not isinstance(got, (tuple, list)):
             got = (got,)
         if not isinstance(got, (tuple, list)) or len(got) != len(exp):
