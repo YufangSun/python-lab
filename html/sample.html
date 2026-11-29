@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 3: Sample Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="./lab3.css">
+<style>
+  .frame { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .frame .bar { justify-content: space-between; }
+  .frame .bar span.t { display: flex; align-items: center; gap: 6px; }
+  .codebox { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .codebox .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px; background: var(--chip); }
+  .codebox .top b { font: 700 12px "Nunito Sans", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .codebox .top div { display: flex; gap: 6px; flex-wrap: wrap; }
+  .spot { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 18px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .spot li { border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+  .spot a { color: var(--accent); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="labs" aria-label="Labs">
+    <span class="site">Coding Class</span>
+    <span class="tabs"><a href="../">Intro to Python</a><a href="../lab1.html">Lab 1 · Python Playground</a><a href="../homework/shapes.html">Lab 2 · Shapes</a><a href="./" aria-current="page">Lab 3 · HTML</a></span>
+  </nav>
+  <nav class="sub" aria-label="Lab 3">
+    <a href="./"><span class="k">1</span>Learn HTML</a>
+    <a href="./sample.html" aria-current="page"><span class="k">2</span>Sample page</a>
+    <a href="./homework.html"><span class="k">3</span>Homework: My Own Page</a>
+  </nav>
+
+  <header>
+    <h1>Lab 3: <span>Sample</span> Page</h1>
+    <p>This is an "All about me" page made by Maya, a made-up student. Your homework is to make one like it, about <b>you</b>. Scroll through her page, then look at the code below it to see how each part is made.</p>
+  </header>
+
+  <div class="frame browser">
+    <div class="bar"><span class="t"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Maya's page</span><button class="small" type="button" id="newtab">Open in a new tab ↗</button></div>
+    <iframe id="view" title="Maya's sample page"></iframe>
+  </div>
+
+  <section>
+    <h2>What's on this page</h2>
+    <ul class="spot">
+      <li>A <b>title</b> on the tab, and one big <b>heading</b> <a href="./#skeleton">(3)</a></li>
+      <li><b>Jump links</b> at the top that go to each section <a href="./#links">(7)</a></li>
+      <li><b>Paragraphs</b> with bold and emoji <a href="./#words">(5)</a></li>
+      <li>A <b>list</b> of favorites <a href="./#lists">(6)</a></li>
+      <li><b>Pictures</b> with alt text <a href="./#pictures">(8)</a></li>
+      <li>A <b>table</b> for her week <a href="./#tables">(9)</a></li>
+      <li><b>Colors and a font</b> in the style <a href="./#css">(10)</a></li>
+      <li><b>Boxes</b> (cards) with a class <a href="./#boxes">(12)</a></li>
+      <li>Cards <b>side by side</b> with flex <a href="./#side">(13)</a></li>
+      <li><b>Links</b> to other websites <a href="./#links">(7)</a></li>
+    </ul>
+  </section>
+
+  <div class="codebox">
+    <div class="top"><b>Maya's code: you can change it to experiment</b><div><button class="small" type="button" id="copy">Copy the code</button><button class="small" type="button" id="reset">Reset</button></div></div>
+    <div id="code"></div>
+  </div>
+  <p class="hint">Changes here are not saved. Build your own page in the <a href="./homework.html">homework</a>.</p>
+  <div class="next"><a href="./homework.html">Start the homework →</a></div>
+</div>
+
+<script type="text/html" id="maya">
+<!doctype html>
+<html>
+<head>
+  <title>All About Maya</title>
+  <style>
+    body {
+      background-color: #FFF8EE;
+      font-family: Verdana, sans-serif;
+      color: #333333;
+      margin: 0;
+    }
+    header {
+      background-color: #6A4C93;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    header img {
+      border-radius: 50%;
+      border: 4px solid white;
+    }
+    nav {
+      text-align: center;
+      padding: 10px;
+      background-color: #EADCF8;
+    }
+    nav a {
+      margin: 0 10px;
+      color: #6A4C93;
+      font-weight: bold;
+    }
+    section {
+      padding: 10px 30px;
+    }
+    h2 {
+      color: #6A4C93;
+      border-bottom: 3px dotted #F4A259;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .card {
+      background-color: white;
+      border: 2px solid #F4A259;
+      border-radius: 15px;
+      padding: 10px;
+      width: 180px;
+      text-align: center;
+    }
+    table {
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #C9B6E4;
+      padding: 6px 12px;
+    }
+    th {
+      background-color: #EADCF8;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: gray;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://yufangsun.github.io/python-lab/html/pictures/cat.svg" alt="My cat Mango" width="110">
+    <h1>Hi, I'm Maya! 👋</h1>
+    <p>Artist, soccer player, and future astronaut</p>
+  </header>
+
+  <nav>
+    <a href="#about">About me</a>
+    <a href="#hobbies">Hobbies</a>
+    <a href="#week">My week</a>
+    <a href="#links">Cool links</a>
+  </nav>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I'm in 6th grade and I live with my mom, my little brother, and my cat <b>Mango</b>. Mango is orange and sleeps 16 hours a day. 🐱</p>
+    <p>When I grow up I want to be an <b>astronaut</b> and take pictures of Earth from space.</p>
+    <h3>My favorite things</h3>
+    <ul>
+      <li>Food: pizza with pineapple 🍕</li>
+      <li>Color: purple 💜</li>
+      <li>Book: <i>The Wild Robot</i></li>
+      <li>Subject: science 🔬</li>
+    </ul>
+  </section>
+
+  <section id="hobbies">
+    <h2>My hobbies</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://yufangsun.github.io/python-lab/html/pictures/ball.svg" alt="A ball" width="80">
+        <h3>Sports</h3>
+        <p>I play soccer and basketball.</p>
+      </div>
+      <div class="card">
+        <img src="https://yufangsun.github.io/python-lab/html/pictures/music.svg" alt="A music note" width="80">
+        <h3>Music</h3>
+        <p>I'm learning the piano.</p>
+      </div>
+      <div class="card">
+        <img src="https://yufangsun.github.io/python-lab/html/pictures/rocket.svg" alt="A rocket" width="80">
+        <h3>Space</h3>
+        <p>I know all eight planets in order!</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="week">
+    <h2>My week</h2>
+    <table>
+      <tr>
+        <th>Day</th>
+        <th>After school</th>
+      </tr>
+      <tr>
+        <td>Monday</td>
+        <td>Soccer practice</td>
+      </tr>
+      <tr>
+        <td>Wednesday</td>
+        <td>Coding class</td>
+      </tr>
+      <tr>
+        <td>Friday</td>
+        <td>Piano lesson</td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="links">
+    <h2>Cool links</h2>
+    <ol>
+      <li><a href="https://spaceplace.nasa.gov">NASA Space Place</a>: games and facts about space</li>
+      <li><a href="https://scratch.mit.edu">Scratch</a>: where I make games</li>
+      <li><a href="https://en.wikipedia.org/wiki/Solar_System">The Solar System</a> on Wikipedia</li>
+    </ol>
+  </section>
+
+  <footer>
+    <p>Made by Maya with HTML and CSS · 2026</p>
+  </footer>
+
+</body>
+</html>
+</script>
+
+<script src="./lab3.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { makeEditor, makePreview } = Lab3;
+  const original = document.getElementById("maya").textContent.replace(/^\n/, "");
+  const view = document.getElementById("view");
+  const preview = makePreview(view, { auto: true, min: 300, max: 2400 });
+  const ed = makeEditor(document.getElementById("code"), { value: original, grow: true, label: "Maya's HTML code", onChange: (v) => preview.later(v, 300) });
+  preview.show(original);
+  document.getElementById("reset").addEventListener("click", () => { ed.value = original; preview.show(original); });
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(ed.value); btn.textContent = "Copied!"; }
+    catch (err) { ed.textarea.focus(); ed.textarea.select(); btn.textContent = "Press Ctrl+C / Cmd+C"; }
+    setTimeout(() => btn.textContent = "Copy the code", 1500);
+  });
+  document.getElementById("newtab").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([ed.value], { type: "text/html" }));
+    window.open(url, "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+})();
+</script>
+</body>
+</html>

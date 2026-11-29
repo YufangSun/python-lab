@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 3: Learn HTML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="./lab3.css">
+<style>
+  .colortool { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; }
+  .colortool input[type=color] { width: 56px; height: 40px; border: 0; padding: 0; background: none; cursor: pointer; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .swatches span { font: 13px "JetBrains Mono", monospace; padding: 4px 10px; border-radius: 8px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+  .anatomy { font: 18px "JetBrains Mono", monospace; display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-end; margin: 12px 0; }
+  .anatomy div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .anatomy b { font: 700 12px "Nunito Sans", Arial, sans-serif; color: var(--muted); }
+  .anatomy .a { background: var(--chip); padding: 2px 8px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="labs" aria-label="Labs">
+    <span class="site">Coding Class</span>
+    <span class="tabs"><a href="../">Intro to Python</a><a href="../lab1.html">Lab 1 · Python Playground</a><a href="../homework/shapes.html">Lab 2 · Shapes</a><a href="./" aria-current="page">Lab 3 · HTML</a></span>
+  </nav>
+  <nav class="sub" aria-label="Lab 3">
+    <a href="./" aria-current="page"><span class="k">1</span>Learn HTML</a>
+    <a href="./sample.html"><span class="k">2</span>Sample page</a>
+    <a href="./homework.html"><span class="k">3</span>Homework: My Own Page</a>
+  </nav>
+
+  <header>
+    <h1>Lab 3: Learn <span>HTML</span></h1>
+    <p>Every web page is made of HTML. Each example below is <b>live</b>: change the code on the left and the page on the right changes as you type. Press <b>Reset</b> to get the example back.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#what">What is HTML?</a></li>
+        <li><a href="#tags">Tags</a></li>
+        <li><a href="#skeleton">A whole page</a></li>
+        <li><a href="#headings">Headings and paragraphs</a></li>
+        <li><a href="#words">Bold, italic and more</a></li>
+        <li><a href="#lists">Lists</a></li>
+        <li><a href="#links">Links</a></li>
+        <li><a href="#pictures">Pictures</a></li>
+        <li><a href="#tables">Tables</a></li>
+        <li><a href="#css">Style with CSS</a></li>
+        <li><a href="#colors">Colors</a></li>
+        <li><a href="#boxes">Boxes</a></li>
+        <li><a href="#side">Side by side</a></li>
+        <li><a href="#mistakes">Comments and mistakes</a></li>
+      </ol>
+    </aside>
+
+    <main>
+      <section id="what">
+        <h2><span class="n">1</span>What is HTML?</h2>
+        <p><b>HTML</b> (HyperText Markup Language) is the language of web pages. It tells the browser what is on the page: headings, words, pictures, links, lists. A web page usually has three parts:</p>
+        <ul>
+          <li><b>HTML</b>: what is on the page (the words and pictures)</li>
+          <li><b>CSS</b>: how it looks (colors, fonts, sizes)</li>
+          <li><b>JavaScript</b>: what it does when you click or type (that's for later)</li>
+        </ul>
+        <p>HTML is not like Python: it doesn't calculate anything, and it never shows an error. It describes a page, and the browser draws it.</p>
+        <div class="ex"><script type="text/html">
+<h1>Hello, web!</h1>
+<p>This is my first web page.</p>
+</script></div>
+        <p class="hint">Try it: change <code>Hello, web!</code> to your name.</p>
+        <div class="note"><b>Look at any website's HTML:</b> right-click a page and choose <b>View Page Source</b>. Every site you visit is built from tags like these.</div>
+        <div class="cards">
+          <div class="card"><b>Sample page</b>A finished "All about me" page, and its code. <a href="./sample.html">See the sample</a></div>
+          <div class="card"><b>Homework: My Own Page</b>Build a page about you, with pictures, words and links. <a href="./homework.html">Start the homework</a></div>
+        </div>
+      </section>
+
+      <section id="tags">
+        <h2><span class="n">2</span>Tags</h2>
+        <p>HTML is made of <b>tags</b> inside angle brackets <code>&lt; &gt;</code>. Most come in pairs: an <b>opening tag</b> and a <b>closing tag</b> with a slash. Everything from the opening tag to the closing tag is called an <b>element</b>.</p>
+        <div class="anatomy" aria-label="Parts of an element">
+          <div><span class="a">&lt;p&gt;</span><b>opening tag</b></div>
+          <div><span>I like cats.</span><b>content</b></div>
+          <div><span class="a">&lt;/p&gt;</span><b>closing tag</b></div>
+        </div>
+        <p>Tags can go <b>inside</b> other tags, like boxes in boxes. Close the inside one first.</p>
+        <div class="ex"><script type="text/html">
+<p>I like <b>cats</b> and <i>dogs</i>.</p>
+<p>This is <b>bold with <i>italic</i> inside</b>.</p>
+</script></div>
+        <p>Some tags have extra information called <b>attributes</b>, written as <code>name="value"</code> inside the opening tag. A few tags, like <code>&lt;img&gt;</code> and <code>&lt;br&gt;</code>, have no closing tag.</p>
+        <div class="anatomy" aria-label="Parts of a tag with an attribute">
+          <div><span>&lt;a</span><b>tag</b></div>
+          <div><span class="a">href="https://scratch.mit.edu"</span><b>attribute</b></div>
+          <div><span>&gt;Scratch&lt;/a&gt;</span><b>&nbsp;</b></div>
+        </div>
+      </section>
+
+      <section id="skeleton">
+        <h2><span class="n">3</span>A whole page</h2>
+        <p>A real page has the same skeleton every time. The <code>&lt;head&gt;</code> holds information <i>about</i> the page (like the <code>&lt;title&gt;</code> shown on the browser tab). The <code>&lt;body&gt;</code> holds everything you see.</p>
+        <div class="ex"><script type="text/html">
+<!doctype html>
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <h1>Welcome!</h1>
+    <p>Everything you can see goes in the body.</p>
+  </body>
+</html>
+</script></div>
+        <div class="tablewrap"><table class="ref">
+          <tr><th>Tag</th><th>What it's for</th></tr>
+          <tr><td><code>&lt;!doctype html&gt;</code></td><td>The first line. It says "this is a modern web page".</td></tr>
+          <tr><td><code>&lt;html&gt;</code></td><td>Holds the whole page.</td></tr>
+          <tr><td><code>&lt;head&gt;</code></td><td>Information about the page: the title, the style.</td></tr>
+          <tr><td><code>&lt;title&gt;</code></td><td>The name on the browser tab.</td></tr>
+          <tr><td><code>&lt;body&gt;</code></td><td>Everything you see on the page.</td></tr>
+        </table></div>
+        <p class="hint">The spaces at the start of the lines are only there to make the code easy to read. The browser ignores them.</p>
+      </section>
+
+      <section id="headings">
+        <h2><span class="n">4</span>Headings and paragraphs</h2>
+        <p>There are six sizes of heading, from <code>&lt;h1&gt;</code> (biggest, the page's main title) to <code>&lt;h6&gt;</code> (smallest). A paragraph of words goes in <code>&lt;p&gt;</code>.</p>
+        <div class="ex"><script type="text/html">
+<h1>Heading 1: the main title</h1>
+<h2>Heading 2: a section</h2>
+<h3>Heading 3: a smaller part</h3>
+<p>A paragraph is a block of words.
+Pressing Enter in the code       or typing extra spaces
+does NOT make a new line on the page.</p>
+<p>A new paragraph starts on a new line.<br>Use br for a line break.</p>
+</script></div>
+        <div class="note">Use one <code>&lt;h1&gt;</code> for the page's title, and <code>&lt;h2&gt;</code> for each section under it.</div>
+      </section>
+
+      <section id="words">
+        <h2><span class="n">5</span>Bold, italic and more</h2>
+        <div class="ex"><script type="text/html">
+<p><b>Bold</b>, <i>italic</i>, and <mark>highlighted</mark> words.</p>
+<p>Water is H<sub>2</sub>O and 5<sup>2</sup> = 25.</p>
+<p><small>Small print, like this.</small></p>
+<hr>
+<p>Emoji are just words too: 🐱 🚀 ⚽ 🎨 🍕</p>
+</script></div>
+        <div class="tablewrap"><table class="ref">
+          <tr><th>Tag</th><th>Does</th></tr>
+          <tr><td><code>&lt;b&gt;</code> or <code>&lt;strong&gt;</code></td><td>bold</td></tr>
+          <tr><td><code>&lt;i&gt;</code> or <code>&lt;em&gt;</code></td><td>italic</td></tr>
+          <tr><td><code>&lt;mark&gt;</code></td><td>highlight</td></tr>
+          <tr><td><code>&lt;sub&gt;</code> <code>&lt;sup&gt;</code></td><td>small text below or above the line</td></tr>
+          <tr><td><code>&lt;hr&gt;</code></td><td>a line across the page (no closing tag)</td></tr>
+        </table></div>
+        <p class="hint">To get an emoji: on a Mac press <b>Control + Command + Space</b>; on Windows press <b>Windows key + .</b> (period).</p>
+      </section>
+
+      <section id="lists">
+        <h2><span class="n">6</span>Lists</h2>
+        <p><code>&lt;ul&gt;</code> makes a list with dots (unordered). <code>&lt;ol&gt;</code> makes a numbered list (ordered). Each item goes in <code>&lt;li&gt;</code>.</p>
+        <div class="ex"><script type="text/html">
+<h3>Things I like</h3>
+<ul>
+  <li>Soccer</li>
+  <li>Drawing</li>
+  <li>Pizza</li>
+</ul>
+
+<h3>How to make toast</h3>
+<ol>
+  <li>Put bread in the toaster</li>
+  <li>Wait</li>
+  <li>Add butter</li>
+</ol>
+</script></div>
+        <p class="hint">Try it: add a fourth thing you like with another <code>&lt;li&gt;</code>.</p>
+      </section>
+
+      <section id="links">
+        <h2><span class="n">7</span>Links</h2>
+        <p>Links are what make the web a <i>web</i>. The <code>&lt;a&gt;</code> tag ("anchor") makes a link. Its <code>href</code> attribute is where the link goes. The words between the tags are what you click.</p>
+        <div class="ex"><script type="text/html">
+<p>My favorite sites:</p>
+<ul>
+  <li><a href="https://scratch.mit.edu">Scratch</a> for making games</li>
+  <li><a href="https://www.nasa.gov">NASA</a> for space news</li>
+  <li><a href="https://en.wikipedia.org/wiki/Cat">Cats on Wikipedia</a></li>
+</ul>
+<p><a href="#bottom">Jump to the bottom of this page</a></p>
+<p style="margin-top: 300px" id="bottom">You made it to the bottom! 🎉</p>
+</script></div>
+        <ul>
+          <li>The address must start with <code>https://</code>. Copy it from your browser's address bar.</li>
+          <li><code>href="#bottom"</code> jumps to the part of the page with <code>id="bottom"</code>.</li>
+          <li>Here, links open in a new tab so you don't lose your work.</li>
+        </ul>
+      </section>
+
+      <section id="pictures">
+        <h2><span class="n">8</span>Pictures</h2>
+        <p>The <code>&lt;img&gt;</code> tag shows a picture. It has no closing tag.</p>
+        <ul>
+          <li><code>src</code> is the picture's web address.</li>
+          <li><code>alt</code> describes the picture in words. Screen readers read it out loud for people who can't see the picture, and the browser shows it if the picture is missing.</li>
+          <li><code>width</code> sets the size in pixels.</li>
+        </ul>
+        <div class="ex"><script type="text/html">
+<h3>My pets</h3>
+<img src="https://yufangsun.github.io/python-lab/html/pictures/cat.svg" alt="A smiling orange cat" width="120">
+<img src="https://yufangsun.github.io/python-lab/html/pictures/dog.svg" alt="A happy brown dog" width="120">
+
+<p>A picture can be a link, too. Click the rocket:</p>
+<a href="https://www.nasa.gov"><img src="https://yufangsun.github.io/python-lab/html/pictures/rocket.svg" alt="A red and white rocket" width="80"></a>
+</script></div>
+        <h3>Picture library</h3>
+        <p>You can use these pictures in your pages. Press <b>Copy</b> to copy a picture's address, then paste it inside <code>src="..."</code>.</p>
+        <div class="pics" id="pics"></div>
+        <h3>Pictures from the web</h3>
+        <p>Find a picture online, right-click it and choose <b>Copy Image Address</b> (or <b>Copy Image Link</b>). Paste that into <code>src</code>. Only use pictures you're allowed to use, and never put photos of yourself or your friends on a public page.</p>
+      </section>
+
+      <section id="tables">
+        <h2><span class="n">9</span>Tables</h2>
+        <p>A table is made of rows <code>&lt;tr&gt;</code>. Each row has cells: <code>&lt;th&gt;</code> for a heading cell, <code>&lt;td&gt;</code> for a normal cell.</p>
+        <div class="ex"><script type="text/html">
+<table border="1">
+  <tr>
+    <th>Day</th>
+    <th>After school</th>
+  </tr>
+  <tr>
+    <td>Monday</td>
+    <td>Soccer ⚽</td>
+  </tr>
+  <tr>
+    <td>Wednesday</td>
+    <td>Coding class 💻</td>
+  </tr>
+</table>
+</script></div>
+        <p class="hint">Try it: add a row for Friday.</p>
+      </section>
+
+      <section id="css">
+        <h2><span class="n">10</span>Style with CSS</h2>
+        <p><b>CSS</b> (Cascading Style Sheets) changes how the page looks. Put it inside a <code>&lt;style&gt;</code> tag. Each <b>rule</b> says <i>which tags</i> to change, then <i>what</i> to change inside <code>{ }</code>.</p>
+        <div class="anatomy" aria-label="Parts of a CSS rule">
+          <div><span class="a">h1</span><b>which tags</b></div>
+          <div><span>{</span><b>&nbsp;</b></div>
+          <div><span class="a">color</span><b>property</b></div>
+          <div><span>:</span><b>&nbsp;</b></div>
+          <div><span class="a">purple</span><b>value</b></div>
+          <div><span>; }</span><b>&nbsp;</b></div>
+        </div>
+        <div class="ex"><script type="text/html">
+<style>
+  body {
+    background-color: lightyellow;
+    font-family: Verdana, sans-serif;
+  }
+  h1 {
+    color: purple;
+    text-align: center;
+  }
+  p {
+    color: darkgreen;
+    font-size: 20px;
+  }
+</style>
+
+<h1>My Styled Page</h1>
+<p>All the paragraphs are green and bigger.</p>
+<p>Change the colors in the style!</p>
+</script></div>
+        <div class="tablewrap"><table class="ref">
+          <tr><th>Property</th><th>Changes</th><th>Example</th></tr>
+          <tr><td><code>color</code></td><td>the color of the words</td><td><code>color: navy;</code></td></tr>
+          <tr><td><code>background-color</code></td><td>the color behind</td><td><code>background-color: pink;</code></td></tr>
+          <tr><td><code>font-family</code></td><td>the font</td><td><code>font-family: Georgia, serif;</code></td></tr>
+          <tr><td><code>font-size</code></td><td>how big the words are</td><td><code>font-size: 24px;</code></td></tr>
+          <tr><td><code>text-align</code></td><td>left, center or right</td><td><code>text-align: center;</code></td></tr>
+          <tr><td><code>font-weight</code></td><td>bold or normal</td><td><code>font-weight: bold;</code></td></tr>
+        </table></div>
+        <div class="note"><b>Fonts that work on every computer:</b> <code>Arial</code>, <code>Verdana</code>, <code>Georgia</code>, <code>"Times New Roman"</code>, <code>"Courier New"</code>, <code>"Comic Sans MS"</code>, <code>"Trebuchet MS"</code>. End the list with <code>sans-serif</code>, <code>serif</code> or <code>monospace</code> as a backup.</div>
+        <p>You can also style just one tag with the <code>style</code> attribute: <code>&lt;p style="color: red"&gt;</code>.</p>
+      </section>
+
+      <section id="colors">
+        <h2><span class="n">11</span>Colors</h2>
+        <p>There are three ways to write a color:</p>
+        <ul>
+          <li>A <b>name</b>: <code>tomato</code>, <code>skyblue</code>, <code>gold</code>, <code>orchid</code>. There are 140 color names.</li>
+          <li>A <b>hex code</b>: <code>#FF6347</code>, the amounts of red, green and blue, written in hexadecimal (base 16).</li>
+          <li><b>rgb</b>: <code>rgb(255, 99, 71)</code>, the amounts of red, green and blue from 0 to 255.</li>
+        </ul>
+        <div class="swatches" aria-label="Some color names">
+          <span style="background:tomato">tomato</span><span style="background:orange">orange</span><span style="background:gold;color:#333;text-shadow:none">gold</span><span style="background:mediumseagreen">mediumseagreen</span><span style="background:teal">teal</span><span style="background:skyblue;color:#333;text-shadow:none">skyblue</span><span style="background:royalblue">royalblue</span><span style="background:slateblue">slateblue</span><span style="background:orchid">orchid</span><span style="background:hotpink">hotpink</span><span style="background:sienna">sienna</span><span style="background:slategray">slategray</span>
+        </div>
+        <div class="colortool">
+          <label for="pick"><b>Pick any color:</b></label>
+          <input type="color" id="pick" value="#ff6347">
+          <code id="hex">#ff6347</code>
+          <button class="small" id="copyhex" type="button">Copy</button>
+        </div>
+        <div class="ex"><script type="text/html">
+<style>
+  body { background-color: #1B2A55; }
+  h1 { color: gold; }
+  p { color: rgb(200, 230, 255); }
+</style>
+<h1>Night sky ✨</h1>
+<p>Dark background, light words.</p>
+</script></div>
+        <div class="warn">Make sure words are easy to read: dark words on a light background, or light words on a dark background. Yellow words on white are very hard to read.</div>
+      </section>
+
+      <section id="boxes">
+        <h2><span class="n">12</span>Boxes</h2>
+        <p>Every element is a box. <code>&lt;div&gt;</code> is an empty box you can put things in and style. A <b>class</b> gives a name to boxes so you can style them all at once: write <code>class="card"</code> on the tag, and <code>.card</code> (with a dot) in the CSS.</p>
+        <div class="ex"><script type="text/html">
+<style>
+  .card {
+    background-color: white;
+    border: 3px solid orchid;
+    border-radius: 15px;
+    padding: 12px;
+    margin: 10px;
+    width: 220px;
+  }
+</style>
+
+<div class="card">
+  <h3>Fun fact 🐙</h3>
+  <p>An octopus has three hearts.</p>
+</div>
+<div class="card">
+  <h3>Fun fact 🍯</h3>
+  <p>Honey never goes bad.</p>
+</div>
+</script></div>
+        <div class="tablewrap"><table class="ref">
+          <tr><th>Property</th><th>Changes</th></tr>
+          <tr><td><code>padding</code></td><td>space <b>inside</b> the box, between the border and the words</td></tr>
+          <tr><td><code>border</code></td><td>the line around the box: size, style (<code>solid</code>, <code>dashed</code>, <code>dotted</code>), color</td></tr>
+          <tr><td><code>border-radius</code></td><td>rounded corners</td></tr>
+          <tr><td><code>margin</code></td><td>space <b>outside</b> the box, between it and other boxes</td></tr>
+          <tr><td><code>width</code></td><td>how wide the box is</td></tr>
+        </table></div>
+      </section>
+
+      <section id="side">
+        <h2><span class="n">13</span>Side by side</h2>
+        <p>Boxes stack top to bottom. To put them in a row, put them inside a box with <code>display: flex</code>. <code>gap</code> is the space between them, and <code>flex-wrap: wrap</code> lets them go to a new row when there isn't room.</p>
+        <div class="ex"><script type="text/html">
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .pet {
+    border: 2px solid lightgray;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+  }
+</style>
+
+<div class="row">
+  <div class="pet">
+    <img src="https://yufangsun.github.io/python-lab/html/pictures/cat.svg" alt="Cat" width="90">
+    <p>Whiskers</p>
+  </div>
+  <div class="pet">
+    <img src="https://yufangsun.github.io/python-lab/html/pictures/dog.svg" alt="Dog" width="90">
+    <p>Biscuit</p>
+  </div>
+  <div class="pet">
+    <img src="https://yufangsun.github.io/python-lab/html/pictures/star.svg" alt="Star" width="90">
+    <p>Your pet here</p>
+  </div>
+</div>
+</script></div>
+      </section>
+
+      <section id="mistakes">
+        <h2><span class="n">14</span>Comments and mistakes</h2>
+        <p>A <b>comment</b> is a note that doesn't show on the page. It starts with <code>&lt;!--</code> and ends with <code>--&gt;</code>. In CSS, comments look like <code>/* this */</code>.</p>
+        <p>HTML <b>never shows an error</b>. If something is wrong, the page just looks wrong. This example has three mistakes. Can you fix them?</p>
+        <div class="ex"><script type="text/html">
+<!-- This is a comment. Fix the 3 mistakes below! -->
+<style>
+  h1 { colour: blue; }
+</style>
+
+<h1>My Page</h1>
+<p>This word is <b>bold</p>
+<p>Why is everything bold now?</p>
+<img src="https://yufangsun.github.io/python-lab/html/pictures/sun.svg alt="The sun" width="100">
+</script></div>
+        <details>
+          <summary><b>Show the answers</b></summary>
+          <ol>
+            <li><code>colour</code> should be <code>color</code> (American spelling). CSS skips words it doesn't know.</li>
+            <li><code>&lt;b&gt;bold</code> is missing its closing tag <code>&lt;/b&gt;</code>, so everything after it stays bold.</li>
+            <li>The picture's <code>src="...sun.svg</code> is missing its closing quote <code>"</code>.</li>
+          </ol>
+        </details>
+        <h3>Checklist when something looks wrong</h3>
+        <ul>
+          <li>Does every opening tag have its closing tag, with a <code>/</code>?</li>
+          <li>Does every <code>"</code> have a partner?</li>
+          <li>Is every tag and property spelled right? (<code>color</code>, not <code>colour</code>)</li>
+          <li>In CSS, does every rule have <code>{ }</code>, and does every line end with <code>;</code>?</li>
+        </ul>
+        <div class="next">
+          <a href="./sample.html">Next: see the sample page →</a>
+          <a href="./homework.html">Start the homework →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="./lab3.js"></script>
+<script>
+(function () {
+  "use strict";
+  const { makeEditor, makePreview, PIC_BASE, PICS } = Lab3;
+
+  document.querySelectorAll(".ex").forEach((box, n) => {
+    const holder = box.querySelector('script[type="text/html"]');
+    const original = holder.textContent.replace(/^\n/, "").replace(/\s+$/, "") + "\n";
+    holder.remove();
+    const src = document.createElement("div");
+    src.className = "src";
+    const lbl = document.createElement("div");
+    lbl.className = "lbl";
+    lbl.innerHTML = '<span>HTML code: edit me</span><button class="small" type="button">Reset</button>';
+    const host = document.createElement("div");
+    src.append(lbl, host);
+    const browser = document.createElement("div");
+    browser.className = "browser";
+    browser.innerHTML = '<div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>Your page</div><iframe title="Preview of example ' + (n + 1) + '"></iframe>';
+    box.append(src, browser);
+    const preview = makePreview(browser.querySelector("iframe"), { auto: true, max: 460 });
+    const ed = makeEditor(host, { value: original, grow: true, label: "HTML code for example " + (n + 1), onChange: (v) => preview.later(v, 250) });
+    preview.show(original);
+    lbl.querySelector("button").addEventListener("click", () => { ed.value = original; preview.show(original); });
+  });
+
+  async function copy(text, btn) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select();
+      try { document.execCommand("copy"); } catch (e2) {} t.remove();
+    }
+    const old = btn.textContent; btn.textContent = "Copied!"; setTimeout(() => btn.textContent = old, 1200);
+  }
+
+  const pics = document.getElementById("pics");
+  PICS.forEach((name) => {
+    const url = PIC_BASE + name + ".svg";
+    const d = document.createElement("div");
+    d.className = "pic";
+    d.innerHTML = '<img alt="' + name + '"><code>' + name + '.svg</code><button class="small" type="button">Copy</button>';
+    d.querySelector("img").src = url;
+    d.querySelector("button").addEventListener("click", (e) => copy(url, e.currentTarget));
+    pics.append(d);
+  });
+
+  const pick = document.getElementById("pick"), hex = document.getElementById("hex");
+  pick.addEventListener("input", () => { hex.textContent = pick.value; });
+  document.getElementById("copyhex").addEventListener("click", (e) => copy(pick.value, e.currentTarget));
+})();
+</script>
+</body>
+</html>

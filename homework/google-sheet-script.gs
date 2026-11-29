@@ -8,7 +8,7 @@
 //       Who has access: Anyone
 //     Click Deploy and allow access when Google asks.
 //  4. Copy the "Web app URL" (it ends in /exec) and put it in SHEET_URL near the
-//     top of the homework page's script (homework/shapes.html).
+//     top of each homework page's script (homework/shapes.html and html/homework.html).
 //
 // Each Submit adds one row to the "Submissions" tab. Students never see the Sheet.
 

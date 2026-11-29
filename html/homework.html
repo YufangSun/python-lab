@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab 3: My Own Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="./lab3.css">
+<style>
+  .ideas { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; padding: 0; list-style: none; }
+  .ideas li { background: var(--chip); border-radius: 999px; padding: 3px 12px; font-size: 15px; }
+  .steps { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 6px 18px; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; align-items: start; max-width: none; }
+  .steps .box { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--line); display: grid; place-items: center; font: 700 13px "Nunito Sans", Arial, sans-serif; color: var(--muted); margin-top: 1px; }
+  .steps .box::before { content: counter(step); }
+  .steps li.ok .box { background: var(--good); border-color: var(--good); color: var(--panel); }
+  .steps li.ok .box::before { content: "✓"; }
+  .steps .why { display: block; font-size: 14px; color: var(--muted); }
+  .steps li.ok .why { display: none; }
+  .steps a { color: var(--accent); font-size: 14px; }
+  .score { font: 600 18px Fredoka, Arial, sans-serif; }
+  .score.done { color: var(--good); }
+  .bonus { margin-top: 10px; font-size: 15px; color: var(--muted); }
+
+  .handin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .handin label { font-weight: 700; }
+  .handin input[type=text] { font: 16px "Nunito Sans", Arial, sans-serif; padding: 6px 12px; border: 2px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); width: 220px; }
+  .handin input.need { border-color: var(--bad); }
+  .handin .grow { flex: 1; }
+  #msg { margin: 8px 0 0; font-weight: 700; min-height: 1.6em; }
+  #msg.good { color: var(--good); } #msg.bad { color: var(--bad); }
+  .confirm { display: none; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 12px; margin-top: 8px; background: var(--warn-bg); border-radius: 10px; }
+  .confirm.show { display: flex; }
+  .confirm button.danger { border-color: var(--bad); background: var(--bad); color: #fff; }
+
+  .work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  @media (max-width: 980px) { .work { grid-template-columns: minmax(0, 1fr); } }
+  .pane { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+  .pane .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 12px; background: var(--chip); font: 700 12px "Nunito Sans", Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .pane .top button { text-transform: none; letter-spacing: 0; }
+  #code .ed, #code { flex: 1; }
+  #code textarea { height: 72vh; min-height: 420px; }
+  .pane.browser iframe { height: 72vh; min-height: 420px; }
+  #saved { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .picwarn { color: var(--bad); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="labs" aria-label="Labs">
+    <span class="site">Coding Class</span>
+    <span class="tabs"><a href="../">Intro to Python</a><a href="../lab1.html">Lab 1 · Python Playground</a><a href="../homework/shapes.html">Lab 2 · Shapes</a><a href="./" aria-current="page">Lab 3 · HTML</a></span>
+  </nav>
+  <nav class="sub" aria-label="Lab 3">
+    <a href="./"><span class="k">1</span>Learn HTML</a>
+    <a href="./sample.html"><span class="k">2</span>Sample page</a>
+    <a href="./homework.html" aria-current="page"><span class="k">3</span>Homework: My Own Page</a>
+  </nav>
+
+  <header>
+    <h1>Homework: <span>My Own Page</span></h1>
+    <p>Make your own web page, with your own words, pictures, links and style. It can be all about you, or about something you love. Look at <a href="./sample.html">Maya's sample page</a> for ideas, and use <a href="./">Learn HTML</a> when you forget how to do something.</p>
+  </header>
+
+  <section>
+    <h2>Pick a topic</h2>
+    <ul class="ideas">
+      <li>All about me</li><li>My pet</li><li>My favorite sport or team</li><li>A game I love</li><li>My favorite animal</li><li>A country or city</li><li>A planet</li><li>My favorite food, with a recipe</li>
+    </ul>
+    <p class="hint">Use your first name only. Don't put your address, phone number, school or photos of yourself on a web page.</p>
+
+    <h2 style="margin-top:14px">Checklist <span class="score" id="score"></span></h2>
+    <p class="hint">The boxes tick by themselves as you build your page.</p>
+    <ol class="steps" id="steps"></ol>
+    <p class="bonus"><b>Bonus ideas:</b> a table, jump links to each section, cards side by side, round pictures (<code>border-radius: 50%</code>), a footer, emoji.</p>
+  </section>
+
+  <section>
+    <div class="handin">
+      <label for="name">Your name</label>
+      <input type="text" id="name" autocomplete="off" placeholder="First and last name">
+      <span class="grow"></span>
+      <button type="button" id="newtab">Open my page in a new tab ↗</button>
+      <button type="button" id="download">Download my page</button>
+      <button type="button" class="primary" id="submit">Submit to teacher</button>
+    </div>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <div class="work">
+    <div class="pane">
+      <div class="top"><span>My HTML code <span id="saved"></span></span><button class="small" type="button" id="startover">Start over</button></div>
+      <div id="code"></div>
+    </div>
+    <div class="pane browser">
+      <div class="top"><span style="display:flex;align-items:center;gap:6px"><span class="dot"></span><span class="dot"></span><span class="dot"></span>My page</span></div>
+      <iframe id="view" title="Preview of my page"></iframe>
+    </div>
+  </div>
+  <div class="confirm" id="confirm" role="alertdialog" aria-labelledby="confirmText">
+    <span id="confirmText"><b>Start over?</b> This erases your page and brings back the starting code. Download your page first if you want to keep it.</span>
+    <button type="button" class="danger" id="yesErase">Yes, erase my page</button>
+    <button type="button" id="noErase">Cancel</button>
+  </div>
+
+  <section>
+    <h2>Picture library</h2>
+    <p>Press <b>Copy</b>, then paste the address inside <code>src="..."</code>. You can also use a picture from the web: right-click it and choose <b>Copy Image Address</b>.</p>
+    <div class="pics" id="pics"></div>
+  </section>
+</div>
+
+<script type="text/html" id="starter">
+<!doctype html>
+<html>
+<head>
+  <title>My Page</title>
+  <style>
+    /* Your style goes here. For example:
+    body {
+      background-color: lightyellow;
+    }
+    */
+  </style>
+</head>
+<body>
+
+  <!-- Change this to your first name -->
+  <h1>Hi, I'm Your Name!</h1>
+
+  <h2>About me</h2>
+  <p>Write a few sentences about yourself here.</p>
+
+  <!-- Keep going! The checklist shows what to add next. -->
+
+</body>
+</html>
+</script>
+
+<script src="./lab3.js"></script>
+<script>
+(function () {
+  "use strict";
+  // Paste the Google Apps Script web app URL here (see ../homework/google-sheet-script.gs).
+  const SHEET_URL = "";
+  const HOMEWORK = "Lab 3: My Own Page";
+  const KEY = "lab3-mypage-code";
+
+  const { makeEditor, makePreview, store, PIC_BASE, PICS } = Lab3;
+  const $ = (id) => document.getElementById(id);
+  const STARTER = $("starter").textContent.replace(/^\n/, "");
+  const PLACEHOLDERS = ["Your Name", "Write a few sentences about yourself here"];
+
+  // ---------- Checklist ----------
+  function cssOf(doc) {
+    let css = "";
+    doc.querySelectorAll("style").forEach((s) => css += s.textContent + "\n");
+    doc.querySelectorAll("[style]").forEach((el) => css += el.getAttribute("style") + ";\n");
+    return css.replace(/\/\*[\s\S]*?(\*\/|$)/g, "");
+  }
+  const words = (el) => (el.textContent.trim().match(/\S+/g) || []).length;
+  const STEPS = [
+    { text: "Give your page a title (the name on the browser tab)", learn: "skeleton",
+      test: (d) => { const t = d.title.trim(); return t && t !== "My Page" ? true : "Change the words inside <title> ... </title>."; } },
+    { text: "One big heading <h1> with your page's name", learn: "headings",
+      test: (d) => { const h = d.querySelector("h1"); if (!h || !h.textContent.trim()) return "Add an <h1> heading."; return /your name/i.test(h.textContent) ? "Put your first name in the <h1>." : true; } },
+    { text: "At least 2 section headings <h2>", learn: "headings",
+      test: (d) => { const n = [...d.querySelectorAll("h2")].filter((h) => h.textContent.trim()).length; return n >= 2 || "You have " + n + ". Add another <h2> for a new section."; } },
+    { text: "At least 3 paragraphs <p> in your own words", learn: "headings",
+      test: (d) => { const n = [...d.querySelectorAll("p")].filter((p) => words(p) >= 3 && !/Write a few sentences about yourself here/i.test(p.textContent)).length; return n >= 3 || "You have " + n + " (each needs 3 words or more)."; } },
+    { text: "A list <ul> or <ol> with at least 3 items <li>", learn: "lists",
+      test: (d) => [...d.querySelectorAll("ul, ol")].some((l) => l.querySelectorAll(":scope > li").length >= 3) || "Make a list with three <li> items." },
+    { text: "At least 2 pictures <img>, each with alt words", learn: "pictures",
+      test: (d) => { const imgs = [...d.querySelectorAll("img")]; const good = imgs.filter((i) => (i.getAttribute("src") || "").trim() && (i.getAttribute("alt") || "").trim()).length;
+        if (good >= 2) return true; if (imgs.length > good) return "Every picture needs src=\"...\" and alt=\"...\"."; return "You have " + good + ". Add pictures from the library below."; } },
+    { text: "At least 2 links <a> to other websites", learn: "links",
+      test: (d) => { const n = [...d.querySelectorAll("a[href]")].filter((a) => /^https?:\/\/\S+\.\S+/i.test(a.getAttribute("href").trim()) && a.textContent.trim()).length; return n >= 2 || "You have " + n + ". The href must start with https:// and the link needs words to click."; } },
+    { text: "Colors: set a background-color and a color in your style", learn: "css",
+      test: (d) => { const c = cssOf(d); const bg = /background(-color)?\s*:/i.test(c), fg = /(^|[^-\w])color\s*:/i.test(c);
+        return bg && fg ? true : !bg && !fg ? "Add both inside <style>." : !bg ? "Add background-color." : "Add color (the color of the words)."; } },
+    { text: "Choose a font with font-family", learn: "css",
+      test: (d) => /font-family\s*:/i.test(cssOf(d)) || "Add font-family: ...; to a rule in your <style>." },
+    { text: "A box with a class: style it with a border or padding", learn: "boxes",
+      test: (d) => { const css = cssOf(d); const used = new Set(); d.querySelectorAll("body [class]").forEach((el) => el.classList.forEach((c) => used.add(c)));
+        if (!used.size) return "Add class=\"...\" to a tag, like <div class=\"card\">.";
+        const styled = [...used].some((c) => { const re = new RegExp("\\." + c.replace(/[^\w-]/g, "\\$&") + "(?![\\w-])[^{]*\\{([^}]*)\\}", "g"); let m; while ((m = re.exec(css))) if (/(border|padding)\s*:/i.test(m[1])) return true; return false; });
+        return styled || "In <style>, give your class (with a dot, like .card) a border or padding."; } },
+    { text: "Replace all the starting words with your own", learn: "",
+      test: (d, code) => { const left = PLACEHOLDERS.filter((p) => code.includes(p)); return !left.length || "Still there: \"" + left[0] + "\"."; } },
+  ];
+  const stepsEl = $("steps");
+  const stepEls = STEPS.map((s) => {
+    const li = document.createElement("li");
+    li.innerHTML = '<span class="box" aria-hidden="true"></span><span><span class="txt"></span>' + (s.learn ? ' <a href="./#' + s.learn + '" target="_blank">how?</a>' : "") + '<span class="why"></span></span>';
+    li.querySelector(".txt").textContent = s.text;
+    stepsEl.append(li);
+    return li;
+  });
+  let lastResult = { done: 0, missing: [], pics: 0 };
+  function check(code) {
+    const doc = new DOMParser().parseFromString(code, "text/html");
+    let done = 0; const missing = [];
+    STEPS.forEach((s, i) => {
+      let r; try { r = s.test(doc, code); } catch (e) { r = "Couldn't check this one."; }
+      const ok = r === true;
+      stepEls[i].classList.toggle("ok", ok);
+      stepEls[i].querySelector(".why").textContent = ok ? "" : r;
+      stepEls[i].setAttribute("aria-label", (ok ? "Done: " : "Not yet: ") + s.text);
+      if (ok) done++; else missing.push(s.text);
+    });
+    const score = $("score");
+    score.textContent = done + " of " + STEPS.length + (done === STEPS.length ? " · all done! 🎉" : "");
+    score.classList.toggle("done", done === STEPS.length);
+    lastResult = { done, missing, pics: doc.querySelectorAll("img").length };
+    checkPictures(doc);
+  }
+  // Tell students when a picture address is wrong.
+  let picToken = 0;
+  function checkPictures(doc) {
+    const token = ++picToken;
+    const li = stepEls[5], why = li.querySelector(".why");
+    li.querySelectorAll(".picwarn").forEach((e) => e.remove());
+    [...doc.querySelectorAll("img[src]")].map((i) => i.getAttribute("src").trim()).filter((s) => /^https?:\/\//i.test(s)).slice(0, 12).forEach((src) => {
+      const im = new Image();
+      im.referrerPolicy = "no-referrer";
+      im.onerror = () => {
+        if (token !== picToken) return;
+        const w = document.createElement("span");
+        w.className = "why picwarn";
+        w.textContent = "This picture doesn't load. Check its address: " + (src.length > 70 ? src.slice(0, 67) + "…" : src);
+        why.after(w);
+      };
+      im.src = src;
+    });
+  }
+
+  // ---------- Editor and preview ----------
+  const preview = makePreview($("view"));
+  const savedEl = $("saved");
+  let saveTimer = null;
+  const ed = makeEditor($("code"), {
+    value: store.get(KEY) || STARTER, label: "My HTML code",
+    onChange: (v) => {
+      preview.later(v, 400);
+      savedEl.textContent = "· saving…";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => { store.set(KEY, v); savedEl.textContent = "· saved in this browser ✓"; check(v); }, 500);
+    },
+  });
+  preview.show(ed.value);
+  check(ed.value);
+  if (store.get(KEY)) savedEl.textContent = "· saved in this browser ✓";
+
+  // ---------- Buttons ----------
+  const msg = $("msg");
+  const say = (text, kind) => { msg.textContent = text; msg.className = kind || ""; };
+  const nameEl = $("name");
+  nameEl.value = store.get("hw-name") || "";
+  nameEl.addEventListener("input", () => { store.set("hw-name", nameEl.value.trim()); nameEl.classList.remove("need"); });
+  function needName() {
+    if (nameEl.value.trim()) return false;
+    nameEl.classList.add("need"); nameEl.focus(); say("Type your name first.", "bad"); return true;
+  }
+  const slug = (s) => (s || "student").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "student";
+
+  $("newtab").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([ed.value], { type: "text/html" }));
+    window.open(url, "_blank");
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  });
+  $("download").addEventListener("click", () => {
+    if (needName()) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ed.value], { type: "text/html" }));
+    a.download = slug(nameEl.value) + "-my-page.html";
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    say("Downloaded " + a.download + ". Double-click the file to open your page in a browser.", "good");
+  });
+  $("submit").addEventListener("click", async () => {
+    if (needName()) return;
+    if (!SHEET_URL) { say("Submitting isn't turned on yet. Ask your teacher. You can still Download your page.", "bad"); return; }
+    clearTimeout(saveTimer); store.set(KEY, ed.value); check(ed.value);
+    const r = lastResult;
+    const payload = {
+      name: nameEl.value.trim(), homework: HOMEWORK, problem: "My own page",
+      checks: r.done + " of " + STEPS.length + " checklist steps", picture: r.pics > 0, code: ed.value,
+      output: r.missing.length ? "Not done yet:\n- " + r.missing.join("\n- ") : "All checklist steps done.",
+    };
+    say("Sending…");
+    try {
+      const res = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(payload) });
+      const j = await res.json().catch(() => ({ ok: res.ok }));
+      if (j && j.ok) say("Sent to your teacher at " + new Date().toLocaleTimeString() + ". You can submit again if you change something.", "good");
+      else say("The teacher's sheet said no: " + ((j && j.error) || "unknown problem") + ". Download your page and tell your teacher.", "bad");
+    } catch (err) {
+      say(navigator.onLine === false ? "You're offline. Nothing was sent. Download your page instead." : "Sent, but I couldn't get a reply to confirm it. If your teacher doesn't see it, Download your page and send that.", navigator.onLine === false ? "bad" : "");
+    }
+  });
+  const confirmEl = $("confirm");
+  $("startover").addEventListener("click", () => { confirmEl.classList.add("show"); $("noErase").focus(); });
+  $("noErase").addEventListener("click", () => confirmEl.classList.remove("show"));
+  $("yesErase").addEventListener("click", () => {
+    confirmEl.classList.remove("show");
+    ed.value = STARTER; store.set(KEY, STARTER); preview.show(STARTER); check(STARTER);
+    say("Started over with the starting code.");
+  });
+
+  // ---------- Picture library ----------
+  const pics = $("pics");
+  PICS.forEach((name) => {
+    const url = PIC_BASE + name + ".svg";
+    const d = document.createElement("div");
+    d.className = "pic";
+    d.innerHTML = '<img alt=""><code></code><button class="small" type="button">Copy</button>';
+    d.querySelector("img").src = url;
+    d.querySelector("img").alt = name;
+    d.querySelector("code").textContent = name + ".svg";
+    d.querySelector("button").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      try { await navigator.clipboard.writeText(url); btn.textContent = "Copied!"; }
+      catch (err) { btn.textContent = "Couldn't copy"; say("Picture address: " + url); }
+      setTimeout(() => btn.textContent = "Copy", 1200);
+    });
+    pics.append(d);
+  });
+})();
+</script>
+</body>
+</html>

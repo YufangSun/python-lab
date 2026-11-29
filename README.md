@@ -24,3 +24,12 @@ Students write one function per formula (perimeter, area, circumference, surface
 - **Download** saves a `.py` file with the student's code and output.
 
 Code is saved automatically in each student's own browser.
+
+## Lab 3: HTML
+
+**https://yufangsun.github.io/python-lab/html/**
+
+- **Learn HTML** (`html/index.html`): tags, a whole page, headings, lists, links, pictures, tables, CSS colors and fonts, boxes, flex rows, and finding mistakes. Every example is live: edit the code and the page updates.
+- **Sample page** (`html/sample.html`): a finished "All about me" page by a made-up student, with its code.
+- **Homework: My Own Page** (`html/homework.html`): students build their own page. An 11-step checklist ticks itself as they work. The code saves in the browser; students can open their page in a new tab, download it as `.html`, or submit it to the same Google Sheet (set `SHEET_URL` in this file too).
+- `html/pictures/`: simple drawings students can use in their pages.
