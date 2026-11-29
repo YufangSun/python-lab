@@ -119,7 +119,7 @@
   // Adds a tiny helper script that reports the page height and opens links in a new tab.
   let frameId = 0;
   function buildDoc(code, id) {
-    const helper = "<script>(function(){var id=" + id + ";function s(){try{parent.postMessage({lab3:id,h:document.documentElement.scrollHeight},'*')}catch(e){}}" +
+    const helper = "<script>(function(){var id=" + id + ";function s(){try{parent.postMessage({lab3:id,h:Math.max(document.documentElement.offsetHeight,document.body?document.body.scrollHeight:0)},'*')}catch(e){}}" +
       "addEventListener('load',s);try{new ResizeObserver(s).observe(document.documentElement)}catch(e){}setTimeout(s,50);" +
       "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';e.preventDefault();" +
       "if(h.charAt(0)==='#'){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'smooth'});}else if(/^(https?:|mailto:)/i.test(a.href)){window.open(a.href,'_blank','noopener');}});})();<\/script>";
